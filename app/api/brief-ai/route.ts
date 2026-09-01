@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import Anthropic from '@anthropic-ai/sdk';
+import { BRAND } from '@/brand/config';
 
 export const runtime = 'nodejs';
 export const maxDuration = 30;
@@ -35,6 +36,14 @@ export interface ConceptItem {
   hook: string;
   why: string;
   products: string[];
+}
+
+function buildBrandRuleLine(): string {
+  const parts: string[] = [];
+  if (!BRAND.rules.subscriptionEnabled) parts.push('구독 없음');
+  if (!BRAND.rules.canProposeDelivery) parts.push('배송 제안 금지');
+  parts.push('CRM/번들/기획전 위주');
+  return `${BRAND.name} 규칙: ${parts.join(', ')}`;
 }
 
 function buildPrompt(req: BriefAiRequest): string {
@@ -80,9 +89,9 @@ ${seasonStr}
 - 형식: 섹션 제목 뒤 줄바꿈, 섹션 사이 반드시 빈 줄 1개 삽입 (실제 개행 문자 사용)
 
 [concepts 작성 지침]
-- 맘큐(유아동 자사몰) 담당 MD를 위한 기획전 컨셉 정확히 3개
+- ${BRAND.name}(${BRAND.vertical} 자사몰) 담당 MD를 위한 기획전 컨셉 정확히 3개
 - 단순 시즌 상품 나열이 아닌, 여러 신호를 교차한 역발상 컨셉
-- 맘큐 규칙: 구독 없음, 배송 제안 금지, CRM/번들/기획전 위주
+- ${buildBrandRuleLine()}
 - 각 컨셉 title은 5~15자, products는 3개`;
 }
 
