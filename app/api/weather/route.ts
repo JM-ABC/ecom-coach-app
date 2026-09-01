@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import type { MarketingEvent } from '@/lib/types';
 import { BRAND } from '@/brand/config';
+import { VERTICAL_WEATHER_PRODUCTS } from '@/brand/weatherProducts';
 
 // 공공데이터포털 기상청 단기예보 API
 const BASE_URL = 'https://apis.data.go.kr/1360000/VilageFcstInfoService_2.0/getVilageFcst';
@@ -130,8 +131,7 @@ function generateWeatherEvents(items: FcstItem[]): MarketingEvent[] {
       trendScore: 74, search: '+65%', gmv: '+48%', source: 'weather-api',
       products: [
         { name: '전기요·온열 매트', reason: '한파 당일 검색 급증', urgency: 'high', category: 'l_electric' },
-        { name: '유아 경량 패딩·방한복', reason: '외출 필수 방한 아이템', urgency: 'high', category: 'b_fashion' },
-        { name: '수면 조끼·내복', reason: '취침 저온 대응 수요', urgency: 'mid', category: 'b_bedding' },
+        ...(VERTICAL_WEATHER_PRODUCTS.cold ?? []),
       ],
       checklist: [
         { d: 0, task: '"한파 긴급 세일" 배너 즉시 게시', done: false },
@@ -156,7 +156,7 @@ function generateWeatherEvents(items: FcstItem[]): MarketingEvent[] {
       summary: `기상청 단기예보: ${rainDates.length}일간 강수 예보. 제습기·방수용품·우비 수요 급증.`,
       trendScore: 65, search: '+48%', gmv: '+35%', source: 'weather-api',
       products: [
-        { name: '휴대용 우산·우비', reason: '강수 당일 즉시 구매', urgency: 'high', category: 'b_safety' },
+        ...(VERTICAL_WEATHER_PRODUCTS.rain ?? []),
         { name: '제습기·제습제', reason: '실내 습도 관리 수요', urgency: 'mid', category: 'l_electric' },
         { name: '방수 매트·현관 발판', reason: '현관 보호용', urgency: 'mid', category: 'l_air' },
       ],
@@ -183,8 +183,7 @@ function generateWeatherEvents(items: FcstItem[]): MarketingEvent[] {
       summary: `기상청 단기예보: ${snowDates.length}일간 눈 예보. 방한용품·미끄럼 방지 제품 수요 급등.`,
       trendScore: 70, search: '+55%', gmv: '+40%', source: 'weather-api',
       products: [
-        { name: '발열 내의·방한 장갑', reason: '적설 시 외출 준비 수요', urgency: 'high', category: 'b_fashion' },
-        { name: '유아 방수 장화·방한화', reason: '어린이 등원 대비 필수', urgency: 'high', category: 'b_safety' },
+        ...(VERTICAL_WEATHER_PRODUCTS.snow ?? []),
         { name: '전기 히터·온열기구', reason: '갑작스러운 한파 대응', urgency: 'mid', category: 'l_electric' },
       ],
       checklist: [
