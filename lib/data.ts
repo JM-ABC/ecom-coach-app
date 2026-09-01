@@ -1,6 +1,8 @@
 import type { Category, CategoryGroup, MarketingEvent, PlatformMeta, PlatformInsight, EventType, LifecycleReco } from './types';
 
 export { CATEGORIES, CATEGORY_GROUPS } from '../brand/categories';
+import { BRAND } from '../brand/config';
+import { OWN_BRAND_CORE_CATEGORIES, OWN_BRAND_FALLBACK_TIPS, OWN_BRAND_PLATFORM_TIPS } from '../brand/platform-tips';
 
 export const EVENT_TYPES: Record<string, { label: string; cls: string }> = {
   holiday: { label: '공휴일·기념일', cls: 'holiday' },
@@ -25,7 +27,7 @@ export const PLATFORM_META: Record<string, PlatformMeta> = {
   gmarket:  { label: 'G마켓',  color: 'oklch(0.58 0.14 155)', bg: 'oklch(0.97 0.025 155)' },
   kakao:    { label: '카카오', color: 'oklch(0.65 0.13 90)',  bg: 'oklch(0.97 0.03 90)' },
   wemakeprice: { label: '위메프', color: 'oklch(0.60 0.16 310)', bg: 'oklch(0.97 0.025 310)' },
-  momq:     { label: '맘큐',   color: 'oklch(0.68 0.15 20)',  bg: 'oklch(0.97 0.028 20)', note: '하기스 중심 유아동 자사몰' },
+  [BRAND.id]: BRAND.ownPlatformMeta,
 };
 
 // Types that always display on the calendar regardless of MD selection
@@ -57,39 +59,7 @@ const PLATFORM_TIPS: Record<string, Partial<Record<EventType, PlatformInsight>>>
     holiday: { tip: '카카오톡 선물하기 연계가 폭발적. 공휴일 2주 전 선물세트 등록.', action: '선물하기 MD 제안', metric: '선물하기 GMV +120%' },
     season: { tip: '카카오톡 채널 메시지 발송이 가장 효율적인 타깃 광고입니다.', action: '채널 친구 메시지 발송', metric: '오픈율 +45%' },
   },
-  momq: {
-    holiday: { tip: '자사몰 CRM이 핵심 레버. 공휴일 10일 전 구매 이력 기반 세그먼트별 맞춤 쿠폰을 발송해 재구매를 유도하세요.', action: '세그먼트 타깃 쿠폰 발송', metric: '재구매 전환 유도' },
-    season: { tip: '월령별(0~6 / 7~12 / 13~24개월) 상품 추천 배너로 교체. 육아 단계별 니즈가 다르므로 세분화된 기획전이 전환 훅입니다.', action: '월령 맞춤 기획전 오픈', metric: '방문자 체류 개선' },
-    platform: { tip: '대형 플랫폼 행사 기간은 맘큐 신규 기능·서비스 런칭 타이밍. 번들 기획전·회원 전용 혜택 페이지를 새로 오픈해 자사몰 차별화를 강화하세요.', action: '신규 기획전 / 기능 런칭', metric: '자사몰 차별화' },
-    weather: { tip: '기저귀·물티슈는 날씨 민감도가 낮습니다. 환절기에는 스킨케어·유아용품 크로스셀 배너 교체와 커뮤니티 포스팅을 연계하면 자연 유입이 증가합니다.', action: '환절기 케어 배너 + 커뮤니티 연계', metric: '객단가 및 유입 향상' },
-  },
-};
-
-// 맘큐 유아 카테고리 집합
-const MOMQ_BABY_CATS = new Set(['b_diaper', 'b_wipe', 'b_toy', 'b_fashion', 'b_formula', 'b_bedding', 'b_safety']);
-
-// 이벤트 카테고리가 생활/가전(l_*) 계열일 때 맘큐 대체 인사이트
-const MOMQ_HOUSEHOLD_TIPS: Partial<Record<EventType, PlatformInsight>> = {
-  season: {
-    tip: '봄 대청소·환절기 시즌, 맘큐에선 "성분 걱정 없는" 유아 안심 세정제·물티슈 기획전이 기회입니다. 영유아 가구의 청결 니즈와 직결됩니다.',
-    action: '유아 안심 세정용품 기획전',
-    metric: '신규 카테고리 유입',
-  },
-  holiday: {
-    tip: '명절·공휴일 시즌, 유아 청결·위생용품 선물세트 기획으로 맘큐만의 차별화 포인트를 만드세요.',
-    action: '유아 위생 선물세트 기획',
-    metric: '객단가 향상',
-  },
-  platform: {
-    tip: '대형 플랫폼 행사 기간, 유아 안심 세정·위생용품 번들로 자사몰 단독 기획전을 런칭하세요.',
-    action: '유아 안심 번들 기획전',
-    metric: '자사몰 차별화',
-  },
-  weather: {
-    tip: '날씨 변화 시즌, 유아 피부에 안전한 세정·보습 제품 기획전이 영유아 부모의 니즈와 직결됩니다.',
-    action: '유아 피부 케어 기획전',
-    metric: '시즌 신규 유입',
-  },
+  [BRAND.id]: OWN_BRAND_PLATFORM_TIPS,
 };
 
 export function getPlatformInsight(event: MarketingEvent, platform: string): PlatformInsight | null {
@@ -99,11 +69,11 @@ export function getPlatformInsight(event: MarketingEvent, platform: string): Pla
   const tips = PLATFORM_TIPS[platform];
   if (!tips) return null;
 
-  // 맘큐: 이벤트 카테고리가 유아 계열이 아니면 카테고리 맥락에 맞는 대체 인사이트 사용
-  if (platform === 'momq' && event.categories.length > 0) {
-    const hasBabyCat = event.categories.some(c => MOMQ_BABY_CATS.has(c));
-    if (!hasBabyCat) {
-      return MOMQ_HOUSEHOLD_TIPS[event.type as EventType] ?? tips[event.type as EventType] ?? null;
+  // 자사몰: 이벤트 카테고리가 유아 계열이 아니면 카테고리 맥락에 맞는 대체 인사이트 사용
+  if (platform === BRAND.id && event.categories.length > 0) {
+    const hasCoreCat = event.categories.some(c => OWN_BRAND_CORE_CATEGORIES.has(c));
+    if (!hasCoreCat) {
+      return OWN_BRAND_FALLBACK_TIPS[event.type as EventType] ?? tips[event.type as EventType] ?? null;
     }
   }
 
