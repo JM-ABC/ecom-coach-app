@@ -1261,6 +1261,15 @@ export const EVENTS: MarketingEvent[] = [
   },
 ];
 
+export const AUTO_TREND_FALLBACK_PRODUCT = {
+  name: '하기스 기저귀 대용량',
+  reason: '검색 급등 — 브랜드 1위 선점 필요',
+  urgency: 'high' as const,
+  category: 'b_diaper',
+  prepDays: 2,
+  brandTip: '맘큐 독점 단가로 경쟁 방어 가능',
+};
+
 export const LIFECYCLE_RECOS: LifecycleReco[] = [
   {
     id: 'r-hospital-bag',

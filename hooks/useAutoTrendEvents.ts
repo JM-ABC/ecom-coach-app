@@ -3,6 +3,8 @@
 import { useMemo } from 'react';
 import { useTrendData } from './useTrendData';
 import type { MarketingEvent, Product, ChecklistItem } from '@/lib/types';
+import { BRAND } from '@/brand/config';
+import { AUTO_TREND_FALLBACK_PRODUCT } from '@/brand/events';
 
 export type AutoTrendStatus = 'loading' | 'ok' | 'no-api-key' | 'error';
 
@@ -25,7 +27,7 @@ const CAT_CONFIGS: Record<string, CatConfig> = {
   b_diaper: {
     label: '기저귀',
     products: [
-      { name: '하기스 기저귀 대용량', reason: '검색 급등 — 브랜드 1위 선점 필요', urgency: 'high', category: 'b_diaper', prepDays: 2, brandTip: '맘큐 독점 단가로 경쟁 방어 가능' },
+      AUTO_TREND_FALLBACK_PRODUCT,
       { name: '기저귀+물티슈 번들 세트', reason: '교차 구매로 객단가 방어', urgency: 'mid', category: 'b_diaper', prepDays: 3 },
     ],
     checklist: [
@@ -225,7 +227,7 @@ export function useAutoTrendEvents(): AutoTrendState {
           start: weekOf,
           end: endOf,
           categories: [t.ourKey],
-          platforms: ['momq', 'coupang', 'naver'],
+          platforms: [BRAND.id, 'coupang', 'naver'],
           summary: `네이버 검색량 전주 대비 ${sign}${t.changeVsPrevWeek}% 급등. 재고 점검 및 프로모션 즉시 검토 필요.`,
           trendScore: trendScoreFromChange(t.changeVsPrevWeek),
           search: `전주比 ${sign}${t.changeVsPrevWeek}% (네이버 DataLab)`,
