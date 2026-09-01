@@ -25,7 +25,7 @@ const CAT_CONFIGS: Record<string, CatConfig> = {
   b_diaper: {
     label: '기저귀',
     products: [
-      { name: '하기스 기저귀 대용량', reason: '검색 급등 — 브랜드 1위 선점 필요', urgency: 'high', category: 'b_diaper', prepDays: 2, momqTip: '맘큐 독점 단가로 경쟁 방어 가능' },
+      { name: '하기스 기저귀 대용량', reason: '검색 급등 — 브랜드 1위 선점 필요', urgency: 'high', category: 'b_diaper', prepDays: 2, brandTip: '맘큐 독점 단가로 경쟁 방어 가능' },
       { name: '기저귀+물티슈 번들 세트', reason: '교차 구매로 객단가 방어', urgency: 'mid', category: 'b_diaper', prepDays: 3 },
     ],
     checklist: [
