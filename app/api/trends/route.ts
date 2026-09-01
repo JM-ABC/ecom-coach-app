@@ -6,7 +6,7 @@ const NAVER_URL = 'https://openapi.naver.com/v1/datalab/search';
 // 실제 검색어 기반 키워드 그룹 (한 요청당 최대 5개, 그룹당 최대 5개 키워드)
 // 같은 요청 내 숫자는 상호 비교 가능 (100 = 해당 요청 내 최고 검색량)
 // 그룹 데이터 자체는 brand/trend-keywords.ts 공유 소스에서 가져오고, 배치 분할(5/5/3)만 여기서 유지
-const BATCH_KEYS: string[][] = [
+export const BATCH_KEYS: string[][] = [
   ['b_diaper', 'b_wipe', 'b_toy', 'b_fashion', 'b_formula'],
   ['l_laundry', 'l_clean', 'l_hair', 'l_health', 'l_electric'],
   ['l_air', 'l_body', 'l_tissue'],

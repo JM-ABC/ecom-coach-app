@@ -45,8 +45,17 @@ hooks/
   useCustomEvents.ts        # 사용자 직접 등록 이벤트 (localStorage)
 
 lib/
-  data.ts                   # 이벤트 데이터, PLATFORM_TIPS, PLATFORM_META, 카테고리
+  data.ts                   # 날짜 유틸, 경쟁 플랫폼(비자사몰) PLATFORM_TIPS, PLATFORM_META, getPlatformInsight, 이벤트타입/컬러 맵 (brand-agnostic core)
   types.ts                  # MarketingEvent, PlatformInsight 등 타입 정의
+
+brand/                      # 브랜드 소유 콘텐츠/설정 — 새 브랜드로 포크 시 이 폴더만 교체 (단, brand/README.md의 예외 목록 참조)
+  config.ts                 # BRAND 객체 (id/name/vertical/domain/rules/ownPlatformMeta/멤버십 정책 프롬프트)
+  categories.ts              # CATEGORIES, CATEGORY_GROUPS (취급 카테고리 목록)
+  events.ts                  # EVENTS, LIFECYCLE_RECOS, 상시 크로스셀 (핵심 이벤트/상품 데이터)
+  platform-tips.ts           # 자사몰 카테고리 집합 + 자사몰 전용 PLATFORM_TIPS/대체 인사이트
+  competitor-strategies.ts   # 경쟁 플랫폼별 MD 브리핑 + 대응 전략 문구
+  trend-keywords.ts          # 카테고리별 네이버 DataLab 검색어 그룹 (trends/event-trend 라우트 공유)
+  productCatalog.ts          # 카테고리별 대표 제품/시즌 시그널 (현재 미사용, 참고용)
 ```
 
 ## 환경변수 (필수)

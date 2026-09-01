@@ -8,7 +8,7 @@ import { BRAND } from '../brand/config';
 import { PLATFORM_MD_BRIEF, COUNTER_STRATEGIES } from '../brand/competitor-strategies';
 
 // CLAUDE.md: 정기구독 모델 없음, 배송 관련 제안 금지
-const BLOCK_KEYWORDS = ['배송', '구독', '정기구독', '당일배송', '맘쑝배송'];
+const BLOCK_KEYWORDS = ['배송', '구독', '정기구독', '당일배송', BRAND.rules.deliveryServiceName];
 
 function isBlocked(ev: DetectedNewsEvent): boolean {
   const text = ev.title + ' ' + (ev.summary ?? '');

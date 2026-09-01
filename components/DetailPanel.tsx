@@ -63,9 +63,10 @@ const COMMON_MD_CHECKLIST = [
 ];
 
 function fmtGiftPrice(priceRange?: { min: number; max: number }) {
-  if (!priceRange) return '단가의 10% 수준';
-  const lo = Math.round(priceRange.min * 0.1 / 500) * 500;
-  const hi = Math.round(priceRange.max * 0.1 / 500) * 500;
+  const pct = BRAND.rules.giftThresholdPct / 100;
+  if (!priceRange) return `단가의 ${BRAND.rules.giftThresholdPct}% 수준`;
+  const lo = Math.round(priceRange.min * pct / 500) * 500;
+  const hi = Math.round(priceRange.max * pct / 500) * 500;
   return `₩${lo.toLocaleString()}~₩${hi.toLocaleString()}`;
 }
 
@@ -449,7 +450,7 @@ export default function DetailPanel({ event, onClose, initialTab = 'plan', onOpe
           {tab === 'gift' && (
             <div style={{ marginBottom: 22 }}>
               <div style={{ fontSize: 13, color: 'var(--text-muted)', marginBottom: 16, lineHeight: 1.5 }}>
-                추천 품목 단가의 <strong style={{ color: 'var(--accent-text)' }}>10%</strong> 수준 사은품 제안입니다. 구매 전환율 향상과 객단가 방어에 활용하세요.
+                추천 품목 단가의 <strong style={{ color: 'var(--accent-text)' }}>{BRAND.rules.giftThresholdPct}%</strong> 수준 사은품 제안입니다. 구매 전환율 향상과 객단가 방어에 활용하세요.
               </div>
               {event.products.filter(p => GIFT_MAP[p.category]).map((p, i) => {
                 const gift = GIFT_MAP[p.category];
