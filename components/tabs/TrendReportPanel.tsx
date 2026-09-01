@@ -57,7 +57,7 @@ const PLATFORMS = [
   { id: '11st',    label: '11번가' },
   { id: 'gmarket', label: 'G마켓' },
   { id: 'kakao',   label: '카카오' },
-  { id: BRAND.id,    label: BRAND.name },
+  { id: BRAND.id, label: BRAND.name },
 ] as const;
 
 const GROUPS = ['유아', '생활'] as const;

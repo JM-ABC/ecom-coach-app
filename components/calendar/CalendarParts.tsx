@@ -119,7 +119,7 @@ export function PlatformInsights({ event, compact = false }: PlatformInsightsPro
                 </>
               ) : (
                 <div style={{ fontSize: 12, color: 'var(--text-subtle)', fontStyle: 'italic' }}>
-                  맘큐 전략 가이드 준비 중
+                  {`${BRAND.name} 전략 가이드 준비 중`}
                 </div>
               )}
               {event.counterStrategy && (
@@ -138,7 +138,7 @@ export function PlatformInsights({ event, compact = false }: PlatformInsightsPro
                     letterSpacing: '0.05em',
                     marginBottom: 4,
                   }}>
-                    ⚡ MomQ 대응 전략
+                    {`⚡ ${BRAND.name} 대응 전략`}
                   </div>
                   <div style={{ fontSize: 12, color: 'var(--text)', lineHeight: 1.55 }}>
                     {event.counterStrategy}
