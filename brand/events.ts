@@ -1277,6 +1277,14 @@ export const ALWAYS_ON_CROSS_SELL = [
   { name: '분유·어린이 영양식 (월령별)', reason: '정기 보충 구매, 재구매 락인 핵심 품목', urgency: 'mid' as const, category: 'b_formula' },
 ];
 
+// lib/exportExcel.ts 전용 — 위 ALWAYS_ON_CROSS_SELL과 유사한 목적이지만
+// 한글 우선순위 라벨('긴급'/'중요')을 그대로 쓰는 Excel export 고유 셰입이라 별도 유지
+export const EXCEL_CROSS_SELL = [
+  { name: '하기스 기저귀 (맞춤 사이즈)', reason: '맘큐 핵심 품목 — 이벤트 동반 구매 1위', urgency: '긴급' },
+  { name: '하기스 물티슈 대용량 묶음', reason: '기저귀 동반 구매 최상위 조합, 반복 구매', urgency: '긴급' },
+  { name: '분유·어린이 영양식 (월령별)', reason: '정기 보충 구매, 재구매 락인 핵심 품목', urgency: '중요' },
+];
+
 export const LIFECYCLE_RECOS: LifecycleReco[] = [
   {
     id: 'r-hospital-bag',

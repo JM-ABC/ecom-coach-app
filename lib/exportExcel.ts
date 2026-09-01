@@ -1,5 +1,7 @@
 import * as XLSX from 'xlsx';
 import type { MarketingEvent } from './types';
+import { BRAND } from '../brand/config';
+import { EXCEL_CROSS_SELL } from '../brand/events';
 
 const URGENCY_LABEL: Record<string, string> = { high: '긴급', mid: '중요', low: '여유' };
 
@@ -8,18 +10,14 @@ const COMMON_CHECKLIST = [
   { d: -14, task: '상세페이지·대표 썸네일 시즌 버전 업데이트' },
   { d: -7,  task: '경쟁사 주요 상품 가격·기획전 현황 모니터링' },
   { d: -7,  task: '리뷰 수·평점 사전 점검 (목표 미달 시 체험단 즉시 투입)' },
-  { d: -3,  task: '플랫폼별 가격 통일성 체크 (맘큐·쿠팡·네이버 격차 확인)' },
+  { d: -3,  task: `플랫폼별 가격 통일성 체크 (${BRAND.name}·쿠팡·네이버 격차 확인)` },
   { d: 0,   task: '광고 ROAS 기준치 설정 및 일일 예산 최종 확정' },
   { d: 3,   task: '품절 임박 상품 → 대체 상품 전환 또는 사전예약 오픈' },
   { d: 7,   task: '부정 리뷰·Q&A 실시간 모니터링 및 대응' },
   { d: 14,  task: '행사 성과 분석 (전환율·ROAS·신규/재구매 비율 리포트)' },
 ];
 
-const CROSSSELL = [
-  { name: '하기스 기저귀 (맞춤 사이즈)', reason: '맘큐 핵심 품목 — 이벤트 동반 구매 1위', urgency: '긴급' },
-  { name: '하기스 물티슈 대용량 묶음', reason: '기저귀 동반 구매 최상위 조합, 반복 구매', urgency: '긴급' },
-  { name: '분유·어린이 영양식 (월령별)', reason: '정기 보충 구매, 재구매 락인 핵심 품목', urgency: '중요' },
-];
+const CROSSSELL = EXCEL_CROSS_SELL;
 
 function dLabel(d: number) {
   return d === 0 ? 'D-DAY' : d > 0 ? `D+${d}` : `D${d}`;
@@ -44,7 +42,7 @@ export function exportDetailToExcel(
       p.priceRange?.max ?? '',
     ]),
     [],
-    ['[맘큐 핵심 상시 크로스셀]'],
+    [`[${BRAND.name} 핵심 상시 크로스셀]`],
     ['번호', '제품명', '우선순위', '추천 이유'],
     ...CROSSSELL.map((p, i) => [i + 1, p.name, p.urgency, p.reason]),
   ];
