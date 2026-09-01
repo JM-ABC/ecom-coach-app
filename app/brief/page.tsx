@@ -3,6 +3,7 @@
 import { useState, type CSSProperties } from 'react';
 import { EVENTS } from '@/lib/data';
 import { BRAND } from '@/brand/config';
+import { TREND_KEYWORD_GROUPS } from '@/brand/trend-keywords';
 
 function toLocalDateStr(d: Date): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -36,21 +37,15 @@ function getUpcomingEvents() {
     .sort((a, b) => a.start.localeCompare(b.start));
 }
 
-const CATEGORIES = [
-  { id: 'b_diaper', label: '기저귀', group: '유아' },
-  { id: 'b_wipe', label: '유아물티슈', group: '유아' },
-  { id: 'b_toy', label: '완구/장난감', group: '유아' },
-  { id: 'b_fashion', label: '유아동복', group: '유아' },
-  { id: 'b_formula', label: '분유', group: '유아' },
-  { id: 'l_laundry', label: '세탁세제', group: '생활' },
-  { id: 'l_clean', label: '청소세제', group: '생활' },
-  { id: 'l_hair', label: '샴푸/헤어', group: '생활' },
-  { id: 'l_health', label: '건강용품', group: '생활' },
-  { id: 'l_electric', label: '냉방/제습가전', group: '생활' },
-  { id: 'l_air', label: '제습/습기제거', group: '생활' },
-  { id: 'l_body', label: '쿨링용품', group: '생활' },
-  { id: 'l_tissue', label: '화장지/티슈', group: '생활' },
-] as const;
+// event-trend/route.ts 전용 카테고리(b_bedding/b_safety)는 브리핑 필터에서 제외
+const EXCLUDED_CATEGORY_KEYS = new Set(['b_bedding', 'b_safety']);
+const CATEGORIES = TREND_KEYWORD_GROUPS
+  .filter(g => !EXCLUDED_CATEGORY_KEYS.has(g.ourKey))
+  .map(g => ({
+    id: g.ourKey,
+    label: g.groupName,
+    group: g.ourKey.startsWith('b_') ? '유아' : '생활',
+  } as const));
 
 const PLATFORMS = [
   { id: 'coupang', label: '쿠팡' },
