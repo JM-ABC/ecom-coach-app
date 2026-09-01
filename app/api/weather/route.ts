@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import type { MarketingEvent } from '@/lib/types';
+import { BRAND } from '@/brand/config';
 
 // 공공데이터포털 기상청 단기예보 API
 const BASE_URL = 'https://apis.data.go.kr/1360000/VilageFcstInfoService_2.0/getVilageFcst';
@@ -124,7 +125,7 @@ function generateWeatherEvents(items: FcstItem[]): MarketingEvent[] {
       start: toIso(coldDates[0].date),
       end: toIso(coldDates[coldDates.length - 1].date),
       categories: ['b_fashion', 'b_bedding', 'l_electric'],
-      platforms: ['coupang', 'naver', 'momq'],
+      platforms: ['coupang', 'naver', BRAND.id],
       summary: `기상청 단기예보: 최저 ${minT}°C 한파 ${coldDates.length}일 지속. 방한용품·전기요 수요 급상승.`,
       trendScore: 74, search: '+65%', gmv: '+48%', source: 'weather-api',
       products: [
@@ -178,7 +179,7 @@ function generateWeatherEvents(items: FcstItem[]): MarketingEvent[] {
       start: toIso(snowDates[0].date),
       end: toIso(snowDates[snowDates.length - 1].date),
       categories: ['l_electric', 'b_fashion', 'b_safety'],
-      platforms: ['coupang', 'naver', 'momq'],
+      platforms: ['coupang', 'naver', BRAND.id],
       summary: `기상청 단기예보: ${snowDates.length}일간 눈 예보. 방한용품·미끄럼 방지 제품 수요 급등.`,
       trendScore: 70, search: '+55%', gmv: '+40%', source: 'weather-api',
       products: [

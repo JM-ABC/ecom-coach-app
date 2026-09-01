@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import { BRAND } from '@/brand/config';
 
 export const metadata: Metadata = {
-  title: '맘큐 MD 플래너',
-  description: '맘큐 D2C 브랜드 마케팅 기획 툴',
+  title: `${BRAND.name} MD 플래너`,
+  description: `${BRAND.name} D2C 브랜드 마케팅 기획 툴`,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

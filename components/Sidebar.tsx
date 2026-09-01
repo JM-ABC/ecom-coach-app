@@ -3,6 +3,7 @@
 import React, { CSSProperties, useState, useEffect } from 'react';
 import Icon from './Icon';
 import type { TabId } from '@/lib/types';
+import { BRAND } from '@/brand/config';
 
 function useTheme() {
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
@@ -137,7 +138,7 @@ export default function Sidebar({ activeTab, onTabChange }: SidebarProps) {
             </svg>
           </div>
           <div style={s.brandName}>
-            <span style={{ color: 'var(--accent)' }}>맘큐</span> MD 플래너
+            <span style={{ color: 'var(--accent)' }}>{BRAND.name}</span> MD 플래너
           </div>
         </div>
 
@@ -170,8 +171,8 @@ export default function Sidebar({ activeTab, onTabChange }: SidebarProps) {
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '6px 4px' }}>
             <div style={s.avatar}>맘</div>
             <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ fontSize: 13, fontWeight: 500, color: 'var(--text)' }}>맘큐 MD 담당자</div>
-              <div style={{ fontSize: 11, color: 'var(--text-subtle)' }}>맘큐 플랫폼</div>
+              <div style={{ fontSize: 13, fontWeight: 500, color: 'var(--text)' }}>{`${BRAND.name} MD 담당자`}</div>
+              <div style={{ fontSize: 11, color: 'var(--text-subtle)' }}>{`${BRAND.name} 플랫폼`}</div>
             </div>
             <button className="btn icon sm ghost" onClick={() => setShowSettings(true)}><Icon name="settings" size={13} /></button>
           </div>

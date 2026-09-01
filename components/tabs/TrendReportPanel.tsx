@@ -2,6 +2,7 @@
 
 import { useState, type CSSProperties } from 'react';
 import { EVENTS } from '@/lib/data';
+import { BRAND } from '@/brand/config';
 
 // ── 유틸 ─────────────────────────────────────────────────────
 function toLocalDateStr(d: Date): string {
@@ -56,7 +57,7 @@ const PLATFORMS = [
   { id: '11st',    label: '11번가' },
   { id: 'gmarket', label: 'G마켓' },
   { id: 'kakao',   label: '카카오' },
-  { id: 'momq',    label: '맘큐' },
+  { id: BRAND.id,    label: BRAND.name },
 ] as const;
 
 const GROUPS = ['유아', '생활'] as const;
@@ -139,7 +140,7 @@ function AiSummaryBlock({ text }: { text: string }) {
 // ── 메인 ─────────────────────────────────────────────────────
 export default function TrendReportPanel() {
   const [selectedCats, setSelectedCats] = useState<Set<string>>(new Set(['b_diaper']));
-  const [selectedPlats, setSelectedPlats] = useState<Set<string>>(new Set(['coupang', 'naver', 'momq']));
+  const [selectedPlats, setSelectedPlats] = useState<Set<string>>(new Set(['coupang', 'naver', BRAND.id]));
   const [loading, setLoading] = useState(false);
   const [brief, setBrief] = useState<BriefResult | null>(null);
   const [toast, setToast] = useState<string | null>(null);
@@ -242,7 +243,7 @@ export default function TrendReportPanel() {
       ? brief.aiSummary.trim().split('\n').filter(l => l.trim().length > 20 || /^[▶•]/.test(l.trim())).slice(0, 3).join('\n')
       : '';
     const text = [
-      `📊 맘큐 주간 수요 브리핑 (${today})`,
+      `📊 ${BRAND.name} 주간 수요 브리핑 (${today})`,
       `📌 분석 카테고리: ${catLabels}`,
       `📈 트렌드: ${trendLines}`,
       `🌤 날씨: ${weatherLine}`,
@@ -281,7 +282,7 @@ export default function TrendReportPanel() {
       `  ${i + 1}. ${c.title}\n     "${c.hook}"\n     WHY: ${c.why}\n     추천 상품: ${c.products.join(', ')}`
     ).join('\n\n') || '  • 생성 실패';
     const text = [
-      `맘큐 주간 수요 브리핑`, divider,
+      `${BRAND.name} 주간 수요 브리핑`, divider,
       `날짜: ${today}`, `분석 카테고리: ${catLabels}`, '',
       `1. 네이버 검색 트렌드`, trendLines, '',
       `2. 날씨 수요 신호`, weatherLines, '',

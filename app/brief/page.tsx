@@ -2,6 +2,7 @@
 
 import { useState, type CSSProperties } from 'react';
 import { EVENTS } from '@/lib/data';
+import { BRAND } from '@/brand/config';
 
 function toLocalDateStr(d: Date): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -57,7 +58,7 @@ const PLATFORMS = [
   { id: '11st', label: '11번가' },
   { id: 'gmarket', label: 'G마켓' },
   { id: 'kakao', label: '카카오' },
-  { id: 'momq', label: '맘큐' },
+  { id: BRAND.id, label: BRAND.name },
 ] as const;
 
 const GROUPS = ['유아', '생활'] as const;
@@ -182,7 +183,7 @@ function AiSummaryBlock({ text }: { text: string }) {
 
 export default function BriefPage() {
   const [selectedCats, setSelectedCats] = useState<Set<string>>(new Set(['b_diaper']));
-  const [selectedPlats, setSelectedPlats] = useState<Set<string>>(new Set(['coupang', 'naver', 'momq']));
+  const [selectedPlats, setSelectedPlats] = useState<Set<string>>(new Set(['coupang', 'naver', BRAND.id]));
   const [loading, setLoading] = useState(false);
   const [brief, setBrief] = useState<BriefResult | null>(null);
   const [toast, setToast] = useState<string | null>(null);
@@ -316,7 +317,7 @@ export default function BriefPage() {
       : '';
 
     const text = [
-      `📊 맘큐 주간 수요 브리핑 (${today})`,
+      `📊 ${BRAND.name} 주간 수요 브리핑 (${today})`,
       `📌 분석 카테고리: ${catLabels}`,
       `📈 트렌드: ${trendLines}`,
       `🌤 날씨: ${weatherLine}`,
@@ -361,7 +362,7 @@ export default function BriefPage() {
     ).join('\n\n') || '  • 생성 실패';
 
     const text = [
-      `맘큐 주간 수요 브리핑`,
+      `${BRAND.name} 주간 수요 브리핑`,
       `${divider}`,
       `날짜: ${today}`,
       `분석 카테고리: ${catLabels}`,

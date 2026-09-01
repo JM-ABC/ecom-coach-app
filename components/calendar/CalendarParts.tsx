@@ -2,6 +2,7 @@
 
 import React, { useState, CSSProperties } from 'react';
 import Icon from '@/components/Icon';
+import { BRAND } from '@/brand/config';
 import {
   PLATFORM_META, PLATFORMS, CATEGORIES, EVENTS, getPlatformInsight,
   catColor, typeLabel, typeChip, fmtDate, fmtDateFull, daysUntil, isActive,
@@ -57,12 +58,12 @@ export function PlatformInsights({ event, compact = false }: PlatformInsightsPro
 
   // 맘큐 먼저, 나머지는 뒤로
   const sortedPlatforms = [...platforms].sort((a, b) => {
-    if (a === 'momq') return -1;
-    if (b === 'momq') return 1;
+    if (a === BRAND.id) return -1;
+    if (b === BRAND.id) return 1;
     return 0;
   });
 
-  const [expanded, setExpanded] = useState<Set<string>>(new Set(['momq']));
+  const [expanded, setExpanded] = useState<Set<string>>(new Set([BRAND.id]));
   const toggle = (p: string) => setExpanded(prev => {
     const next = new Set(prev);
     if (next.has(p)) next.delete(p); else next.add(p);
@@ -75,10 +76,10 @@ export function PlatformInsights({ event, compact = false }: PlatformInsightsPro
         const meta = PLATFORM_META[p];
         const tip = getPlatformInsight(event, p);
         if (!meta) return null;
-        const isMomq = p === 'momq';
+        const isOwnBrand = p === BRAND.id;
         const isOpen = expanded.has(p);
 
-        if (isMomq) {
+        if (isOwnBrand) {
           return (
             <div key={p} style={{
               border: `1.5px solid ${meta.color}`,

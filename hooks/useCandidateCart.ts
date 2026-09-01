@@ -2,8 +2,9 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import type { ProductCandidate } from '@/lib/types';
+import { BRAND } from '@/brand/config';
 
-const STORAGE_KEY = 'momq-candidate-cart';
+const STORAGE_KEY = `${BRAND.id}-candidate-cart`;
 
 function load(): ProductCandidate[] {
   try { const raw = localStorage.getItem(STORAGE_KEY); return raw ? JSON.parse(raw) : []; }

@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { useCalendarSelections } from '@/hooks/useCalendarSelections';
 import { LIFECYCLE_RECOS, CATEGORIES } from '@/lib/data';
 import type { LifecycleReco, LifecycleTrigger } from '@/lib/types';
+import { BRAND } from '@/brand/config';
 
 const TRIGGER_LABELS: Record<LifecycleTrigger, string> = {
   'pre-birth':    '출산 준비 (임신 후기)',
@@ -272,7 +273,7 @@ function RecoCard({ reco }: { reco: LifecycleReco }) {
                       color: 'var(--text)', marginBottom: 3,
                       textTransform: 'capitalize',
                     }}>
-                      {platform === 'momq' ? '맘큐' : platform}
+                      {platform === BRAND.id ? BRAND.name : platform}
                     </div>
                     <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--text-muted)', marginBottom: 4 }}>
                       {insight.tip}
