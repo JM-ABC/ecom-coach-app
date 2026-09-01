@@ -1,10 +1,10 @@
 # brand/ — 새 브랜드로 포크하기
 
 이 폴더는 "맘큐" 브랜드 고유의 설정/콘텐츠를 담는다. 원칙적으로 새 브랜드로 포크할 때는
-이 7개 파일만 교체하면 되지만, **아래 3번 목록의 core 파일들은 여전히 손으로 고쳐야 한다**
+이 폴더의 파일들만 교체하면 되지만, **아래 3번 목록의 core 파일들은 여전히 손으로 고쳐야 한다**
 (이번 리팩터의 범위 밖).
 
-## 1. 이 폴더의 7개 파일
+## 1. 이 폴더의 파일들
 
 | 파일 | 담당 내용 |
 |---|---|
@@ -14,6 +14,9 @@
 | `platform-tips.ts` | 자사몰 핵심 카테고리 집합 + 자사몰 전용 플랫폼 팁/대체 인사이트 |
 | `competitor-strategies.ts` | 경쟁 플랫폼별 MD 브리핑 문구 + 대응 전략 문구 |
 | `trend-keywords.ts` | 카테고리별 네이버 DataLab 검색어 그룹 (trends/event-trend 라우트가 공유) |
+| `trend-queries.ts` | news-events 라우트의 업종별 소비 트렌드 뉴스 검색어 (`VERTICAL_TREND_QUERIES`) |
+| `trendCatConfigs.ts` | `useAutoTrendEvents` 훅이 쓰는 카테고리별 급등 대응 상품/체크리스트/MD 팁 (`CAT_CONFIGS`) |
+| `weatherProducts.ts` | weather 라우트의 날씨별(한파/강수/눈) 업종 전용 추천 상품 (`VERTICAL_WEATHER_PRODUCTS`) |
 | `productCatalog.ts` | 카테고리별 대표 제품·시즌 시그널 (현재 어디서도 import되지 않는 미사용 참고 데이터) |
 
 ## 2. 반드시 알아야 할 숨은 커플링: `BRAND.id` ↔ 리터럴 문자열
@@ -37,14 +40,20 @@
 
 ## 3. `brand/` 밖에 있지만 포크 시 손으로 고쳐야 하는 파일
 
-이번 core/brand 분리는 브랜드 *정체성*(이름/id/도메인/정책)만 옮겼고, 브랜드 *업종
-콘텐츠*(유아용품 데이터)는 아래 파일들에 그대로 남아있다:
+최초 core/brand 분리는 브랜드 *정체성*(이름/id/도메인/정책)만 옮겼고, 브랜드 *업종
+콘텐츠*(유아용품 데이터)는 여러 core 파일에 남아있었다. 후속 작업으로 대부분 정리했지만,
+아래 2곳은 구조적인 이유로 여전히 core에 남아있다:
 
-- `hooks/useAutoTrendEvents.ts` — `CAT_CONFIGS` (카테고리별 상품명/사유/체크리스트/MD 팁 데이터셋)
-- `components/tabs/TrendReportPanel.tsx` — 자체 하드코딩된 카테고리 목록 (`app/brief/page.tsx`와 중복, `brand/categories.ts` 미사용)
-- `app/brief/page.tsx` — 위와 동일한 카테고리 목록이 별도로 하드코딩됨
-- `app/api/news-events/route.ts` — 네이버 뉴스 검색 쿼리가 유아/생활용품 업종에 맞춰짐
-- `app/api/weather/route.ts` — 날씨 API 실패 시 폴백 이벤트의 상품명(유아 장화/패딩/쿨링 매트 등)이 하드코딩됨
+- `components/tabs/CRMPromos.tsx`의 `TRIGGER_LABELS` + `lib/types.ts`의 `LifecycleTrigger` 타입
+  — "생애주기 단계"(신생아/유아/미취학 등) 분류 자체가 유아용품 업종을 전제로 한 타입 설계라,
+  콘텐츠 이동이 아니라 "이 구조를 다른 업종에도 쓸 것인가"라는 별도의 설계 판단이 필요함
+- `app/api/weather/route.ts` — 날씨별 추천 상품은 `brand/weatherProducts.ts`로 이미 분리됐지만,
+  체크리스트 항목 1곳("유아 방수 장화 재고 확인")과 상품 사유 문구 1곳("유아·반려동물 쿨링
+  수요")에 업종 언급이 남아있음 — 사소해서 후속 작업에서 보류
+
+`app/api/news-events/route.ts`, `hooks/useAutoTrendEvents.ts`,
+`components/tabs/TrendReportPanel.tsx`, `app/brief/page.tsx`는 모두 브랜드 콘텐츠를
+`brand/`로 이전 완료 — 이제 새 브랜드 포크 시 이 파일들은 손댈 필요 없음.
 
 그리고 의도적으로 이번 리팩터 범위 밖으로 남겨둔 마케팅 카피 컴포넌트 4개
 (브랜드 톤이 짙게 섞여 있어 기계적 치환이 위험 판단):
@@ -61,6 +70,7 @@
 1. `config.ts`의 `BRAND` 값 전체 교체 (id, name, vertical, domain, rules, ownPlatformMeta, membershipPolicyPrompt)
 2. `categories.ts`, `trend-keywords.ts`를 새 브랜드의 취급 카테고리로 교체
 3. `events.ts`, `platform-tips.ts`를 새 콘텐츠로 교체하면서 **모든 `platforms`/`platformTips` 리터럴을 새 `BRAND.id`로 통일** (위 2번 참조)
-4. `npx vitest run test/brand-config-invariants.test.ts` 로 드리프트 없는지 확인
-5. 위 3번 목록의 core 파일들을 새 업종에 맞게 손으로 수정
-6. `productCatalog.ts`는 미사용이므로 채우지 않아도 무방 (필요 시 실제로 연결하거나 삭제)
+4. `trend-queries.ts`, `trendCatConfigs.ts`, `weatherProducts.ts`를 새 업종 콘텐츠로 교체
+5. `npx vitest run test/brand-config-invariants.test.ts` 로 드리프트 없는지 확인
+6. 위 3번 목록의 core 파일들(생애주기 타입, weather 라우트 잔여 문구)을 새 업종에 맞게 손으로 검토
+7. `productCatalog.ts`는 미사용이므로 채우지 않아도 무방 (필요 시 실제로 연결하거나 삭제)
