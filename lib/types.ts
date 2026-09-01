@@ -19,7 +19,7 @@ export interface Product {
   category: string;
   priceRange?: { min: number; max: number };
   prepDays?: number;
-  momqTip?: string;
+  brandTip?: string;
 }
 
 export interface ChecklistItem {
