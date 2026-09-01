@@ -1270,6 +1270,13 @@ export const AUTO_TREND_FALLBACK_PRODUCT = {
   brandTip: '맘큐 독점 단가로 경쟁 방어 가능',
 };
 
+// DetailPanel의 "핵심 상시 크로스셀" 섹션 — 모든 이벤트에 상시 노출되는 브랜드 핵심 품목
+export const ALWAYS_ON_CROSS_SELL = [
+  { name: '하기스 기저귀 (맞춤 사이즈)', reason: '맘큐 핵심 품목 — 이벤트 동반 구매 1위', urgency: 'high' as const, category: 'b_diaper' },
+  { name: '하기스 물티슈 대용량 묶음', reason: '기저귀 동반 구매 최상위 조합, 반복 구매', urgency: 'high' as const, category: 'b_wipe' },
+  { name: '분유·어린이 영양식 (월령별)', reason: '정기 보충 구매, 재구매 락인 핵심 품목', urgency: 'mid' as const, category: 'b_formula' },
+];
+
 export const LIFECYCLE_RECOS: LifecycleReco[] = [
   {
     id: 'r-hospital-bag',

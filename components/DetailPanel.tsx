@@ -4,6 +4,8 @@ import React, { useState } from 'react';
 import Icon from './Icon';
 import { PlatformInsights } from './calendar/CalendarParts';
 import { CATEGORIES, PLATFORMS, catColor, typeLabel, typeChip, fmtDateFull, daysUntil, isActive, getPlatformInsight } from '@/lib/data';
+import { BRAND } from '@/brand/config';
+import { ALWAYS_ON_CROSS_SELL } from '@/brand/events';
 import { useEventTrend } from '@/hooks/useEventTrend';
 import { useCustomEvents } from '@/hooks/useCustomEvents';
 import { exportDetailToExcel } from '@/lib/exportExcel';
@@ -58,12 +60,6 @@ const COMMON_MD_CHECKLIST = [
   { d: 3,   task: '품절 임박 상품 → 대체 상품 전환 또는 사전예약 오픈' },
   { d: 7,   task: '부정 리뷰·Q&A 실시간 모니터링 및 대응' },
   { d: 14,  task: '행사 성과 분석 (전환율·ROAS·신규/재구매 비율 리포트)' },
-];
-
-const MOMQ_CROSSELL = [
-  { name: '하기스 기저귀 (맞춤 사이즈)', reason: '맘큐 핵심 품목 — 이벤트 동반 구매 1위', urgency: 'high' as const, category: 'b_diaper' },
-  { name: '하기스 물티슈 대용량 묶음', reason: '기저귀 동반 구매 최상위 조합, 반복 구매', urgency: 'high' as const, category: 'b_wipe' },
-  { name: '분유·어린이 영양식 (월령별)', reason: '정기 보충 구매, 재구매 락인 핵심 품목', urgency: 'mid' as const, category: 'b_formula' },
 ];
 
 function fmtGiftPrice(priceRange?: { min: number; max: number }) {
@@ -200,23 +196,23 @@ export default function DetailPanel({ event, onClose, initialTab = 'plan', onOpe
 
           {tab === 'plan' && (
             <>
-              {/* 맘큐 대응 전략 — platform 이벤트에서만 표시 */}
+              {/* 브랜드 대응 전략 — platform 이벤트에서만 표시 */}
               {event.type === 'platform' && (() => {
-                const momqInsight = getPlatformInsight(event, 'momq');
-                if (!momqInsight) return null;
+                const brandInsight = getPlatformInsight(event, BRAND.id);
+                if (!brandInsight) return null;
                 return (
                   <div style={{ marginBottom: 22, padding: '14px 16px', borderRadius: 10, background: 'oklch(0.97 0.028 20)', border: '1.5px solid oklch(0.88 0.06 20)' }}>
                     <div style={{ fontSize: 11, fontWeight: 700, color: 'oklch(0.68 0.15 20)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 8, display: 'flex', alignItems: 'center', gap: 5 }}>
-                      <Icon name="sparkles" size={11} />맘큐 대응 전략
+                      <Icon name="sparkles" size={11} />{`${BRAND.name} 대응 전략`}
                     </div>
-                    <div style={{ fontSize: 13, color: 'var(--text)', lineHeight: 1.6, marginBottom: momqInsight.action ? 10 : 0 }}>{momqInsight.tip}</div>
-                    {momqInsight.action && (
+                    <div style={{ fontSize: 13, color: 'var(--text)', lineHeight: 1.6, marginBottom: brandInsight.action ? 10 : 0 }}>{brandInsight.tip}</div>
+                    {brandInsight.action && (
                       <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                         <span style={{ fontSize: 12, fontWeight: 600, color: 'oklch(0.68 0.15 20)', display: 'flex', alignItems: 'center', gap: 4 }}>
-                          <Icon name="arrowRight" size={10} stroke={2.5} />{momqInsight.action}
+                          <Icon name="arrowRight" size={10} stroke={2.5} />{brandInsight.action}
                         </span>
-                        {momqInsight.metric && (
-                          <span style={{ fontSize: 11, color: 'var(--text-muted)', marginLeft: 4 }}>· {momqInsight.metric}</span>
+                        {brandInsight.metric && (
+                          <span style={{ fontSize: 11, color: 'var(--text-muted)', marginLeft: 4 }}>· {brandInsight.metric}</span>
                         )}
                       </div>
                     )}
@@ -422,13 +418,13 @@ export default function DetailPanel({ event, onClose, initialTab = 'plan', onOpe
                 </div>
               )}
 
-              {/* 맘큐 핵심 상시 크로스셀 */}
+              {/* 브랜드 핵심 상시 크로스셀 */}
               <div style={{ marginTop: 20, paddingTop: 16, borderTop: '1px solid var(--border)' }}>
                 <div style={{ fontSize: 11, fontWeight: 600, color: 'var(--text-subtle)', textTransform: 'uppercase', letterSpacing: '0.05em', display: 'flex', alignItems: 'center', gap: 5, marginBottom: 10 }}>
-                  <Icon name="refresh" size={11} />맘큐 핵심 상시 크로스셀
+                  <Icon name="refresh" size={11} />{`${BRAND.name} 핵심 상시 크로스셀`}
                   <span style={{ fontSize: 10, color: 'var(--text-subtle)', fontWeight: 400, marginLeft: 4 }}>— 모든 이벤트 필수 동반 기획</span>
                 </div>
-                {MOMQ_CROSSELL.map((p, i) => (
+                {ALWAYS_ON_CROSS_SELL.map((p, i) => (
                   <div key={i} style={{
                     display: 'flex', alignItems: 'center', gap: 10,
                     padding: '9px 12px', borderRadius: 8,
