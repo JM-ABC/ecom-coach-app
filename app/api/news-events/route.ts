@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import type { MarketingEvent } from '@/lib/types';
+import { VERTICAL_TREND_QUERIES } from '@/brand/trend-queries';
 
 const NAVER_NEWS_URL = 'https://openapi.naver.com/v1/search/news.json';
 
@@ -14,15 +15,23 @@ const QUERIES = [
   { query: '위메프 특가데이', platform: 'wemakeprice', title: '위메프 특가' },
 ];
 
-// 소비 트렌드 쿼리
-const TREND_QUERIES = [
-  { query: '유아용품 소비 트렌드', tag: '육아', tagColor: 'blue' },
-  { query: '기저귀 분유 시장 동향', tag: '육아용품', tagColor: 'blue' },
-  { query: '맘카페 육아 소비 트렌드', tag: '육아커뮤니티', tagColor: 'blue' },
-  { query: '유아동복 완구 시장 트렌드', tag: '유아패션', tagColor: 'blue' },
+// 이커머스 공통 소비 트렌드 쿼리 (브랜드/버티컬 무관 — 어떤 브랜드로 복제해도 유지)
+const GENERIC_TREND_QUERIES = [
   { query: '이커머스 자사몰 D2C 트렌드', tag: '이커머스', tagColor: 'green' },
   { query: '온라인 쇼핑 소비 트렌드', tag: '소비트렌드', tagColor: 'green' },
-  { query: '생활용품 세탁세제 소비 트렌드', tag: '생활용품', tagColor: 'orange' },
+];
+
+// 소비 트렌드 쿼리 — 원본 순서 보존(버티컬 1~4, 제네릭 5~6, 버티컬 7).
+// 현재 다운스트림에서 TREND_QUERIES 순서에 의존하는 로직은 없다(insights는 이후 pubDate로 재정렬됨).
+// 그래도 이번 리팩터가 동작을 조금도 바꾸지 않았음을 자명하게 하기 위해 원래 배열 순서를 그대로 재구성한다.
+const TREND_QUERIES = [
+  VERTICAL_TREND_QUERIES[0],
+  VERTICAL_TREND_QUERIES[1],
+  VERTICAL_TREND_QUERIES[2],
+  VERTICAL_TREND_QUERIES[3],
+  GENERIC_TREND_QUERIES[0],
+  GENERIC_TREND_QUERIES[1],
+  VERTICAL_TREND_QUERIES[4],
 ];
 
 interface NaverNewsItem {
