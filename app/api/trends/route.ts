@@ -1,33 +1,20 @@
 import { NextResponse } from 'next/server';
+import { TREND_KEYWORD_GROUPS, type TrendKeywordGroup } from '@/brand/trend-keywords';
 
 const NAVER_URL = 'https://openapi.naver.com/v1/datalab/search';
 
 // 실제 검색어 기반 키워드 그룹 (한 요청당 최대 5개, 그룹당 최대 5개 키워드)
 // 같은 요청 내 숫자는 상호 비교 가능 (100 = 해당 요청 내 최고 검색량)
-const KEYWORD_GROUPS: { groupName: string; keywords: string[]; ourKey: string }[][] = [
-  // 배치 1: 유아용품 핵심
-  [
-    { groupName: '기저귀', keywords: ['기저귀', '팸퍼스', '하기스', '일회용기저귀'], ourKey: 'b_diaper' },
-    { groupName: '유아물티슈', keywords: ['아기물티슈', '유아물티슈', '물티슈캡형'], ourKey: 'b_wipe' },
-    { groupName: '완구/장난감', keywords: ['장난감', '유아완구', '어린이날선물', '교구'], ourKey: 'b_toy' },
-    { groupName: '유아동복', keywords: ['아기옷', '유아의류', '유아동복', '아동복'], ourKey: 'b_fashion' },
-    { groupName: '분유', keywords: ['분유', '액상분유', '성장기분유', '어린이분유'], ourKey: 'b_formula' },
-  ],
-  // 배치 2: 생활용품 핵심
-  [
-    { groupName: '세탁세제', keywords: ['세탁세제', '섬유유연제', '액체세제', '세탁볼'], ourKey: 'l_laundry' },
-    { groupName: '청소세제', keywords: ['청소세제', '주방세제', '다목적세제', '욕실세정제'], ourKey: 'l_clean' },
-    { groupName: '샴푸/헤어', keywords: ['샴푸', '린스', '헤어에센스', '두피케어'], ourKey: 'l_hair' },
-    { groupName: '건강용품', keywords: ['안마기', '마사지건', '혈압계', '체온계'], ourKey: 'l_health' },
-    { groupName: '냉방/제습가전', keywords: ['제습기', '선풍기', '이동식에어컨', '냉풍기'], ourKey: 'l_electric' },
-  ],
-  // 배치 3: 계절성 수요 (장마·여름)
-  [
-    { groupName: '제습/습기제거', keywords: ['습기제거제', '제습제', '방습제', '제습기'], ourKey: 'l_air' },
-    { groupName: '쿨링용품', keywords: ['아이스팩', '쿨링매트', '쿨링패드', '냉감침구'], ourKey: 'l_body' },
-    { groupName: '화장지/티슈', keywords: ['화장지', '두루마리화장지', '미용티슈', '물티슈'], ourKey: 'l_tissue' },
-  ],
+// 그룹 데이터 자체는 brand/trend-keywords.ts 공유 소스에서 가져오고, 배치 분할(5/5/3)만 여기서 유지
+const BATCH_KEYS: string[][] = [
+  ['b_diaper', 'b_wipe', 'b_toy', 'b_fashion', 'b_formula'],
+  ['l_laundry', 'l_clean', 'l_hair', 'l_health', 'l_electric'],
+  ['l_air', 'l_body', 'l_tissue'],
 ];
+
+const KEYWORD_GROUPS: TrendKeywordGroup[][] = BATCH_KEYS.map(keys =>
+  keys.map(key => TREND_KEYWORD_GROUPS.find(g => g.ourKey === key)!)
+);
 
 export interface TrendDataPoint {
   period: string;

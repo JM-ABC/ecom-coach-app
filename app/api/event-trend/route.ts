@@ -1,23 +1,19 @@
 import { NextResponse } from 'next/server';
+import { TREND_KEYWORD_GROUPS } from '@/brand/trend-keywords';
 
 const NAVER_URL = 'https://openapi.naver.com/v1/datalab/search';
 
+// 카테고리 그룹 데이터는 brand/trend-keywords.ts 공유 소스에서 가져온다.
+// 단, l_air/l_body/l_tissue 3개는 리팩터 이전부터 trends/route.ts와 값이 미세하게
+// 달랐던 카테고리라 (키워드 순서/구성 차이), 동작 변경 방지를 위해 이 파일의
+// 원래 값 그대로 override 한다.
 const CATEGORY_KEYWORDS: Record<string, { groupName: string; keywords: string[] }> = {
-  b_diaper:  { groupName: '기저귀',      keywords: ['기저귀', '팸퍼스', '하기스', '일회용기저귀'] },
-  b_wipe:    { groupName: '유아물티슈',   keywords: ['아기물티슈', '유아물티슈', '물티슈캡형'] },
-  b_toy:     { groupName: '완구/장난감',  keywords: ['장난감', '유아완구', '어린이날선물', '교구'] },
-  b_fashion: { groupName: '유아동복',    keywords: ['아기옷', '유아의류', '유아동복', '아동복'] },
-  b_formula: { groupName: '분유',        keywords: ['분유', '액상분유', '성장기분유', '어린이분유'] },
-  b_bedding: { groupName: '유아침구',    keywords: ['전기요', '온열매트', '유아침구', '아기이불'] },
-  b_safety:  { groupName: '유아안전',    keywords: ['우비', '방수장화', '유아우비', '안전용품'] },
-  l_laundry: { groupName: '세탁세제',    keywords: ['세탁세제', '섬유유연제', '액체세제', '세탁볼'] },
-  l_clean:   { groupName: '청소세제',    keywords: ['청소세제', '주방세제', '다목적세제', '욕실세정제'] },
-  l_hair:    { groupName: '샴푸/헤어',   keywords: ['샴푸', '린스', '헤어에센스', '두피케어'] },
-  l_health:  { groupName: '건강용품',    keywords: ['안마기', '마사지건', '혈압계', '체온계'] },
-  l_electric:{ groupName: '냉방/제습가전', keywords: ['제습기', '선풍기', '이동식에어컨', '냉풍기'] },
-  l_air:     { groupName: '제습/습기제거', keywords: ['습기제거제', '제습제', '제습기', '방습제'] },
-  l_body:    { groupName: '쿨링용품',    keywords: ['아이스팩', '쿨링매트', '쿨링패드', '냉감'] },
-  l_tissue:  { groupName: '화장지/티슈', keywords: ['화장지', '두루마리', '미용티슈', '물티슈'] },
+  ...Object.fromEntries(
+    TREND_KEYWORD_GROUPS.map(g => [g.ourKey, { groupName: g.groupName, keywords: g.keywords }])
+  ),
+  l_air:    { groupName: '제습/습기제거', keywords: ['습기제거제', '제습제', '제습기', '방습제'] },
+  l_body:   { groupName: '쿨링용품',    keywords: ['아이스팩', '쿨링매트', '쿨링패드', '냉감'] },
+  l_tissue: { groupName: '화장지/티슈', keywords: ['화장지', '두루마리', '미용티슈', '물티슈'] },
 };
 
 function toDateStr(d: Date): string {
