@@ -173,13 +173,13 @@
       <span>MD 플래너</span>
     </h1>
     <p class="anim anim-d2">
-      경쟁사 행사 감지 · 소비 트렌드 · 날씨 데이터를 한 화면에 통합하고<br/>
+      플랫폼 행사 소식 · 소비 트렌드 · 날씨 데이터를 한 화면에 통합하고<br/>
       AI 기획서로 세일즈와 마케팅을 같은 출발점에 세우는 MD 플래닝 도구
     </p>
     <div class="hero-stats anim anim-d3">
       <div class="hero-stat"><div class="num">18+</div><div class="label">마케팅 이벤트</div></div>
-      <div class="hero-stat"><div class="num">10</div><div class="label">카테고리 트렌드</div></div>
-      <div class="hero-stat"><div class="num">7</div><div class="label">플랫폼 커버리지</div></div>
+      <div class="hero-stat"><div class="num">2</div><div class="label">업종 버전 (유아동·패션)</div></div>
+      <div class="hero-stat"><div class="num">7+</div><div class="label">플랫폼 커버리지</div></div>
       <div class="hero-stat"><div class="num">AI</div><div class="label">기획서 자동 생성</div></div>
     </div>
   </div>
@@ -191,7 +191,7 @@
     <div class="section-label">Why I Built This</div>
     <div class="section-title">왜 만들었나</div>
     <div class="section-desc">
-      유아·생활용품 자사몰을 운영하면서 겪은 세 가지 비효율을 해결하고자 했습니다.
+      자사몰 MD 업무에서 반복되는 비효율을 해결하고자 했습니다.
     </div>
     <div class="why-grid">
       <div class="why-card">
@@ -230,7 +230,7 @@
       <div class="flow-step">
         <div class="flow-num">01</div>
         <h4>데이터 수집</h4>
-        <p>네이버 DataLab 검색량<br/>뉴스 이슈 감지<br/>기상청 예보</p>
+        <p>네이버 DataLab 검색량<br/>뉴스 기사 수집<br/>기상청 예보</p>
       </div>
       <div class="flow-arrow">&rarr;</div>
       <div class="flow-step">
@@ -274,8 +274,8 @@
         <div class="feat-icon" style="background:var(--green-soft);color:var(--green);">&#128270;</div>
         <div>
           <h3>네이버 트렌드 연동</h3>
-          <p>네이버 DataLab 쇼핑인사이트 API로 유아용품·생활용품 10개 카테고리의 주간 검색량 변화를 실시간 추적. 전주 대비 증감률과 키워드를 이벤트와 매칭합니다.</p>
-          <div class="feat-tags"><span class="feat-tag">DataLab API</span><span class="feat-tag">10 카테고리</span><span class="feat-tag">주간 트렌드</span></div>
+          <p>네이버 DataLab 검색어 트렌드 API로 업종별 카테고리의 주간 검색량 변화를 추적. 전주 대비 증감률과 키워드를 이벤트와 매칭합니다.</p>
+          <div class="feat-tags"><span class="feat-tag">DataLab API</span><span class="feat-tag">업종별 카테고리</span><span class="feat-tag">주간 트렌드</span></div>
         </div>
       </div>
 
@@ -291,9 +291,9 @@
       <div class="feat-card">
         <div class="feat-icon" style="background:var(--amber-soft);color:var(--amber);">&#128240;</div>
         <div>
-          <h3>뉴스 이벤트 감지</h3>
-          <p>네이버 뉴스 검색 API로 '쿠팡 메가위크', 'G마켓 빅스마일데이' 등 플랫폼 행사를 자동 감지. 일정·신뢰도와 함께 캘린더에 등록합니다.</p>
-          <div class="feat-tags"><span class="feat-tag">News API</span><span class="feat-tag">날짜 추출</span><span class="feat-tag">자동 등록</span></div>
+          <h3>플랫폼 행사 소식 수집</h3>
+          <p>네이버 뉴스 검색 API로 '쿠팡 메가위크', '무신사 세일' 등 플랫폼 행사 기사를 모아 캘린더에 띄웁니다. 기사 속 날짜를 추출하고, 날짜가 없으면 추정값으로 표시해 공식 공지를 확인하게 합니다.</p>
+          <div class="feat-tags"><span class="feat-tag">News API</span><span class="feat-tag">날짜 추출</span><span class="feat-tag">추정 표시</span></div>
         </div>
       </div>
 
@@ -301,8 +301,8 @@
         <div class="feat-icon" style="background:var(--rose-soft);color:var(--rose);">&#129302;</div>
         <div>
           <h3>AI 프로모션 기획서</h3>
-          <p>Gemini 2.5 Pro가 네이버 트렌드 + 날씨 힌트 + 멤버십 등급 체계를 입력받아, 프로모션 기획서를 스트리밍으로 자동 생성합니다.</p>
-          <div class="feat-tags"><span class="feat-tag">Gemini 2.5 Pro</span><span class="feat-tag">Streaming</span><span class="feat-tag">멤버십 3등급</span></div>
+          <p>Anthropic Claude가 네이버 트렌드 + 날씨 힌트 + 멤버십 등급 체계를 입력받아, 프로모션 기획서를 스트리밍으로 자동 생성합니다.</p>
+          <div class="feat-tags"><span class="feat-tag">Anthropic Claude</span><span class="feat-tag">Streaming</span><span class="feat-tag">멤버십 3등급</span></div>
         </div>
       </div>
 
@@ -311,7 +311,7 @@
         <div>
           <h3>상품 큐레이션 강화</h3>
           <p>이벤트별 추천 상품에 가격대·긴급도·준비 D-day·전략 팁을 태깅. trendScore 80 이상 핵심 이벤트 10개에 대해 MD 수준의 큐레이션을 제공합니다.</p>
-          <div class="feat-tags"><span class="feat-tag">priceRange</span><span class="feat-tag">prepDays</span><span class="feat-tag">momqTip</span></div>
+          <div class="feat-tags"><span class="feat-tag">priceRange</span><span class="feat-tag">prepDays</span><span class="feat-tag">brandTip</span></div>
         </div>
       </div>
 
@@ -324,15 +324,15 @@
   <div class="container">
     <div class="section-label">AI Planning Engine</div>
     <div class="section-title">AI 기획서 — 어떻게 작동하나</div>
-    <div class="section-desc">경쟁사 행사가 감지되는 순간, 세일즈와 마케팅이 동시에 출발할 수 있는 기획서를 자동 생성합니다.</div>
+    <div class="section-desc">플랫폼 행사 소식이 들어오면, 세일즈와 마케팅이 동시에 출발할 수 있는 기획서를 자동 생성합니다.</div>
 
     <div class="ai-hero">
       <!-- 입력 소스 -->
       <div class="ai-inputs-grid">
         <div class="ai-step">
           <div style="font-size:18px;margin-bottom:6px;">📰</div>
-          <h4>경쟁사 행사</h4>
-          <p>뉴스 자동 감지<br/>일정·플랫폼 추출</p>
+          <h4>플랫폼 행사</h4>
+          <p>뉴스 기사 수집<br/>일정·플랫폼 추출</p>
         </div>
         <div class="ai-step">
           <div style="font-size:18px;margin-bottom:6px;">📊</div>
@@ -354,7 +354,7 @@
       <div style="text-align:center;font-size:22px;color:var(--accent);margin-bottom:12px;">↓</div>
       <!-- AI 처리 -->
       <div style="background:var(--accent-soft);border:1.5px solid var(--accent);border-radius:12px;padding:16px 20px;text-align:center;margin-bottom:12px;">
-        <div style="font-size:13px;font-weight:700;color:var(--accent);margin-bottom:2px;">✦ Gemini 2.5 Pro</div>
+        <div style="font-size:13px;font-weight:700;color:var(--accent);margin-bottom:2px;">✦ Anthropic Claude</div>
         <div style="font-size:12px;color:var(--text-sub);">모든 데이터 소스를 종합해 프로모션 기획서 스트리밍 생성</div>
       </div>
       <!-- 화살표 -->
@@ -394,8 +394,8 @@
     <div class="dataflow">
       <div class="df-col">
         <h4 style="color:var(--cyan);">&#x1F4E1; 외부 데이터 소스</h4>
-        <div class="df-item"><strong>네이버 DataLab</strong> — 쇼핑인사이트 주간 검색량, 카테고리별 비율·증감</div>
-        <div class="df-item"><strong>네이버 뉴스</strong> — 플랫폼 행사 감지, 소비 트렌드 키워드</div>
+        <div class="df-item"><strong>네이버 DataLab</strong> — 검색어 트렌드 주간 검색량, 카테고리별 비율·증감</div>
+        <div class="df-item"><strong>네이버 뉴스</strong> — 플랫폼 행사 기사, 소비 트렌드 키워드</div>
         <div class="df-item"><strong>기상청 단기예보</strong> — 서울 기준 온도·강수·적설 예보</div>
       </div>
       <div class="df-arrow">&rarr;</div>
@@ -410,7 +410,7 @@
         <h4 style="color:var(--green);">&#x1F4CB; 산출물</h4>
         <div class="df-item"><strong>마케팅 캘린더</strong> — 시즈널리티 + 이슈 통합 뷰</div>
         <div class="df-item"><strong>상품 큐레이션</strong> — 가격대·전략 팁 포함 추천 품목</div>
-        <div class="df-item"><strong>AI 기획서</strong> — Gemini가 전체 데이터를 종합 → 자사몰 전용 기획서</div>
+        <div class="df-item"><strong>AI 기획서</strong> — Claude가 전체 데이터를 종합 → 자사몰 전용 기획서</div>
       </div>
     </div>
   </div>
@@ -439,7 +439,7 @@
       </div>
       <div class="tech-card">
         <div class="tech-logo">&#128142;</div>
-        <h4>Gemini 2.5 Pro</h4>
+        <h4>Anthropic Claude</h4>
         <p>AI 기획서 스트리밍 생성</p>
       </div>
       <div class="tech-card">
@@ -460,7 +460,7 @@
       <div class="tech-card">
         <div class="tech-logo">&#9652;</div>
         <h4>Vercel</h4>
-        <p>배포 · Edge Functions</p>
+        <p>배포 · Serverless Functions</p>
       </div>
     </div>
   </div>
@@ -522,7 +522,7 @@
             <span class="arch-item">Naver DataLab</span>
             <span class="arch-item">Naver News</span>
             <span class="arch-item">KMA API Hub</span>
-            <span class="arch-item highlight">Gemini 2.5 Pro</span>
+            <span class="arch-item highlight">Anthropic Claude</span>
           </div>
         </div>
       </div>
@@ -535,22 +535,22 @@
   <div class="container">
     <div class="section-label">Expansion Roadmap</div>
     <div class="section-title">어떤 자사몰 MD도 쓸 수 있습니다</div>
-    <div class="section-desc">현재는 유아동 자사몰에 맞게 커스터마이징되어 있지만, 카테고리·키워드·인사이트 데이터만 교체하면 어떤 버티컬에도 적용 가능합니다.</div>
+    <div class="section-desc">공통 기능과 업종 설정(카테고리·검색 키워드·경쟁 플랫폼·시즌 이벤트)을 분리해, 설정만 교체하면 다른 업종에 적용됩니다. 유아동 버전에 이어 패션 버전을 만들었습니다.</div>
     <div class="roadmap">
       <div class="roadmap-card">
-        <span class="badge badge-green">Phase 1 · 현재</span>
-        <h3>유아동 자사몰 검증</h3>
-        <p>하기스 중심 유아동 자사몰 전용 MVP 운영 중. 기저귀·물티슈·완구·분유·생활용품 10개 카테고리 실시간 수요 추적 + 플랫폼 행사 자동 감지 + AI 기획서 생성.</p>
+        <span class="badge badge-green">Phase 1 · 완료 (2026.5)</span>
+        <h3>유아동 자사몰 버전</h3>
+        <p>유아동·생활용품 카테고리 수요 추적 + 플랫폼 행사 소식 + AI 기획서 생성. 본인 업무에서 매일 쓰며 개선.</p>
       </div>
       <div class="roadmap-card" style="border-color: var(--accent);">
-        <span class="badge badge-accent">Phase 2 · 다음</span>
-        <h3>멀티 버티컬 확장</h3>
-        <p>패션·뷰티·식품·반려동물 등 다른 카테고리 MD도 사용할 수 있도록 키워드·인사이트를 설정 가능한 구조로 전환. 업종별 초기 고객 2~3곳 확보해 시장 적합성 검증.</p>
+        <span class="badge badge-accent">Phase 2 · 완료 (2026.9)</span>
+        <h3>패션 자사몰로 확장</h3>
+        <p>업종 설정을 분리하는 구조로 전환하고, 설정만 바꿔 패션 자사몰 버전을 배포. <a href="https://ecom-toolkit-swart.vercel.app" target="_blank">데모 보기 →</a></p>
       </div>
       <div class="roadmap-card">
-        <span class="badge badge-amber">Phase 3 · 목표</span>
-        <h3>팀 협업 SaaS</h3>
-        <p>세일즈팀·마케팅팀이 AI 기획서 안에서 역할별 코멘트·담당자 지정·실행 체크를 함께 할 수 있는 협업 레이어 추가. 월 구독 모델로 수익화.</p>
+        <span class="badge badge-amber">Phase 3 · 다음</span>
+        <h3>외부 MD 검증 · 팀 협업 SaaS</h3>
+        <p>유아동·패션 자사몰 MD 대상 사용 검증 후, 세일즈팀·마케팅팀이 AI 기획서 안에서 역할별 코멘트·담당자 지정·실행 체크를 함께 할 수 있는 협업 레이어 추가. 월 구독 모델로 수익화.</p>
       </div>
     </div>
   </div>
@@ -560,7 +560,7 @@
 <div class="footer">
   <div class="container">
     <p style="margin-bottom:6px;font-size:13px;color:var(--text-sub);font-style:italic;">"Data-Driven. AI-Powered. MD-First."</p>
-    <p>MD 플래너 &mdash; Built by Jamie &middot; <a href="https://github.com/JM-ABC/ecom-coach-app" target="_blank">GitHub</a> &middot; Deployed on Vercel</p>
+    <p>MD 플래너 &mdash; Built by Jamie &middot; <a href="https://ecom-toolkit-swart.vercel.app" target="_blank">데모</a> &middot; Deployed on Vercel</p>
   </div>
 </div>
 
