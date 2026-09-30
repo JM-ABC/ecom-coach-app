@@ -287,14 +287,14 @@ function RecoCard({ reco }: { reco: LifecycleReco }) {
                       }}>
                         {insight.action}
                       </span>
-                      <span style={{
+                      {insight.metric && <span style={{
                         fontSize: 'var(--fs-2xs)', padding: '1px 6px',
                         borderRadius: 'var(--radius-sm)',
                         background: 'var(--surface)', border: '1px solid var(--border)',
                         color: 'var(--text-subtle)',
                       }}>
                         {insight.metric}
-                      </span>
+                      </span>}
                     </div>
                   </div>
                 ))}

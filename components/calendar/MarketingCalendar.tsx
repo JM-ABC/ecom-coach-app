@@ -118,7 +118,7 @@ function DynamicInsightCard({ thisWeek, upcoming, trendByKey, weatherEvents }: {
   });
 
   const topEvent = [...thisWeek, ...upcoming]
-    .sort((a, b) => b.trendScore - a.trendScore)[0];
+    .sort((a, b) => (b.trendScore ?? 0) - (a.trendScore ?? 0))[0];
 
   const hasTrendData = topTrends.length > 0;
 
@@ -169,7 +169,7 @@ function DynamicInsightCard({ thisWeek, upcoming, trendByKey, weatherEvents }: {
       {topEvent && (
         <div style={{ paddingTop: 10, borderTop: '1px solid var(--divider)', fontSize: 13, color: 'var(--text-muted)', lineHeight: 1.5 }}>
           지금 집중할 것: <strong style={{ color: 'var(--text)' }}>{topEvent.title}</strong>
-          {' '}(기회점수 {topEvent.trendScore})
+          {topEvent.trendScore != null && <>{' '}(기회점수 {topEvent.trendScore})</>}
         </div>
       )}
     </div>
@@ -557,7 +557,7 @@ export default function MarketingCalendar() {
     const rows = filteredEvents.map(e => [
       e.title, e.type, e.start, e.end,
       `"${e.summary.replace(/"/g, '""')}"`,
-      e.trendScore, e.search, e.gmv,
+      e.trendScore ?? '', e.search ?? '', e.gmv ?? '',
     ]);
     const csv = [header, ...rows].map(r => r.join(',')).join('\n');
     const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });

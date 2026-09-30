@@ -365,7 +365,7 @@ export default function SeasonPromos() {
         const d = daysUntil(e.start);
         return isActive(e) || (d >= 0 && d <= 14);
       })
-      .sort((a, b) => b.trendScore - a.trendScore)
+      .sort((a, b) => (b.trendScore ?? 0) - (a.trendScore ?? 0))
       .slice(0, 4);
   }, []);
 

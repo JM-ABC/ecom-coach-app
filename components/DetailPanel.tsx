@@ -228,7 +228,7 @@ export default function DetailPanel({ event, onClose, initialTab = 'plan', onOpe
                 </div>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8 }}>
                   {[
-                    { label: '기회점수', value: `${event.trendScore}`, sub: '/100', ref: '0~100점', color: 'var(--accent-text)' },
+                    { label: '기회점수', value: event.trendScore != null ? `${event.trendScore}` : undefined, sub: '/100', ref: '0~100점', color: 'var(--accent-text)' },
                     {
                       label: '검색량 변화',
                       value: trendData?.change ?? event.search,
@@ -237,7 +237,7 @@ export default function DetailPanel({ event, onClose, initialTab = 'plan', onOpe
                       color: 'var(--success)',
                     },
                     { label: '예상 GMV 변화', value: event.gmv, sub: '', ref: '추정치', color: 'var(--success)' },
-                  ].map(m => (
+                  ].filter(m => m.value != null).map(m => (
                     <div key={m.label} style={{ padding: '10px 12px', borderRadius: 8, background: 'var(--bg-subtle)', border: '1px solid var(--border)' }}>
                       <div style={{ fontSize: 11, color: 'var(--text-subtle)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>{m.label}</div>
                       <div style={{ fontSize: 18, fontWeight: 700, color: m.color, fontVariantNumeric: 'tabular-nums', marginTop: 3 }}>

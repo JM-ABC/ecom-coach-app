@@ -407,7 +407,7 @@ export const EventHero = React.memo(function EventHero({ event, onOpen, onOpenPr
             { label: '예상 GMV 증가', value: event.gmv, color: 'var(--success)', note: '추정치' },
             { label: '검색량 변화', value: event.search, color: 'var(--text)', note: '추정치' },
             { label: 'D-Day', value: active ? '진행중' : dU >= 0 ? `D-${dU}` : `D+${Math.abs(dU)}`, color: 'var(--accent-text)', note: '' },
-          ].map(m => (
+          ].filter(m => m.value != null).map(m => (
             <div key={m.label} style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
               <div style={{ fontSize: 11, color: 'var(--text-subtle)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>{m.label}</div>
               <div className="event-hero-metric-value" style={{ fontSize: 18, fontWeight: 600, color: m.color, fontVariantNumeric: 'tabular-nums' }}>{m.value}</div>
@@ -665,7 +665,7 @@ export const EventCard = React.memo(function EventCard({ event, onOpen, onOpenPr
             WebkitBoxOrient: 'vertical' as const, overflow: 'hidden',
           }}>{event.summary}</div>
           <div style={{ display: 'flex', gap: 16, marginTop: 10, paddingTop: 10, borderTop: '1px solid var(--divider)' }}>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+            {event.trendScore != null && <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
               <div style={{ fontSize: 11, color: 'var(--text-subtle)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>기회점수</div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
                 <span style={{ color: event.trendScore >= 80 ? 'var(--warning)' : 'var(--text-disabled)', display: 'flex' }}>
@@ -683,11 +683,11 @@ export const EventCard = React.memo(function EventCard({ event, onOpen, onOpenPr
                   {event.trendScore}<span style={{ fontSize: 11, fontWeight: 400, color: 'var(--text-subtle)' }}>/100</span>
                 </span>
               </div>
-            </div>
+            </div>}
             {[
               { label: '검색량', value: event.search, color: 'var(--success)' },
               { label: '예상 GMV', value: event.gmv, color: 'var(--success)' },
-            ].map(m => (
+            ].filter(m => m.value != null).map(m => (
               <div key={m.label} style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
                 <div style={{ fontSize: 11, color: 'var(--text-subtle)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>{m.label}</div>
                 <div style={{ fontSize: 13, fontWeight: 600, color: m.color, fontVariantNumeric: 'tabular-nums' }}>

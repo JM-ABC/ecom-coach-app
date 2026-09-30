@@ -75,9 +75,9 @@ export function exportDetailToExcel(
     ['이벤트명', event.title],
     ['기간', event.start === event.end ? event.start : `${event.start} ~ ${event.end}`],
     ['요약', event.summary],
-    ['기회점수', `${event.trendScore}/100`],
-    ['검색량 변화', event.search],
-    ['예상 GMV 변화', event.gmv],
+    ['기회점수', event.trendScore != null ? `${event.trendScore}/100` : '-'],
+    ['검색량 변화', event.search ?? '-'],
+    ['예상 GMV 변화', event.gmv ?? '-'],
     ['카테고리', event.categories.join(', ')],
     ['플랫폼', event.platforms.join(', ')],
   ];

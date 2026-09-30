@@ -31,7 +31,7 @@ function formatHint(events: MarketingEvent[]): { icon: string; text: string } {
   }
 
   // 가장 trendScore 높은 날씨 이벤트 우선
-  const top = [...events].sort((a, b) => b.trendScore - a.trendScore)[0];
+  const top = [...events].sort((a, b) => (b.trendScore ?? 0) - (a.trendScore ?? 0))[0];
   const icon = getWeatherIcon(top.title);
 
   // 추천 상품 이름들

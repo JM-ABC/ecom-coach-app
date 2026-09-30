@@ -25,7 +25,7 @@ interface PromoPlanRequest {
   title: string;
   date: string;
   products: ProductInput[];
-  trendScore: number;
+  trendScore?: number;
   summary: string;
   naverTrends?: TrendInput[];
   weatherHint?: string;
@@ -59,8 +59,8 @@ function buildPrompt(req: PromoPlanRequest): string {
 [이벤트 정보]
 - 행사명: ${req.title}
 - 일정: ${req.date}
-- 기회점수: ${req.trendScore}/100
-- 요약: ${req.summary}
+${req.trendScore != null ? `- 기회점수: ${req.trendScore}/100
+` : ''}- 요약: ${req.summary}
 - 추천 상품:
 ${productsStr}
 

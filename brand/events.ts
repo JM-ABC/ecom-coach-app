@@ -382,6 +382,33 @@ export const EVENTS: MarketingEvent[] = [
     pro: '환절기 유아 건강 수요는 "맘 커뮤니티 입소문"이 핵심입니다. 성분·안전성 인증을 강조한 카드뉴스를 맘큐 게시판에 먼저 올리고, 커뮤니티 신뢰도가 쌓인 후 쿠팡·네이버 광고를 집행하면 전환율이 유의미하게 높아집니다.',
   },
   {
+    id: 'e-pregnant-day', title: '임산부의 날 기획전', type: 'season',
+    start: '2026-10-02', end: '2026-10-12',
+    categories: ['l_sanitary', 'b_diaper', 'l_body', 'l_health', 'b_wipe'],
+    platforms: ['momq', 'coupang', 'naver'],
+    summary: '10월 10일 임산부의 날(2005년 제정 법정기념일, 임신 10개월을 뜻함). 임신 중 셀프케어와 출산 준비를 함께 챙기는 시점으로, 출산 전 회원을 맘큐로 미리 데려와 출산 후 기저귀·물티슈 재구매로 잇는 첫 접점 기획전.',
+    products: [
+      { name: '디펜드 맘스 안심 팬티·패드 (산모전용)', reason: '맘큐 판매 중. 단품(8개입×2)부터 출산준비 풀세트까지 구성이 다양해 번들 기획에 유리.', urgency: 'high', category: 'l_sanitary', priceRange: { min: 16890, max: 63670 }, prepDays: 5, brandTip: '맘큐 기존 "출산준비 세트"를 메인 히어로로. 세트 가격의 10% 수준 사은품 증정(예: 3만원대 세트 → 3천원 상당).' },
+      { name: '하기스 1단계 기저귀 (매직컴포트·맥스드라이 에어)', reason: '맘큐 판매 중. 출산 전 미리 준비하는 첫 기저귀로, 이후 단계별 재구매로 이어지는 입구 상품.', urgency: 'high', category: 'b_diaper', priceRange: { min: 57400, max: 67400 }, prepDays: 7, brandTip: '임신 중 회원 대상 첫 구매 쿠폰. 디펜드 맘스 안심 팬티와 "출산 가방" 번들.' },
+      { name: '그린핑거 판테딘 튼살 크림 150ml', reason: '맘큐 판매 중인 튼살 크림. 임신 중 셀프케어 품목.', urgency: 'mid', category: 'l_body', priceRange: { min: 18780, max: 18780 }, prepDays: 7, brandTip: '"임산부의 날, 나를 위한 케어" 프레임. 맘큐 커뮤니티 튼살 관리 콘텐츠와 연결.' },
+      { name: '임산부 활성 엽산 (종근당 헬시아민·바이엘 엘레뉴1)', reason: '맘큐 판매 중. 임신 준비부터 임신 기간 내내 챙기는 소모품.', urgency: 'mid', category: 'l_health', priceRange: { min: 15900, max: 55400 }, prepDays: 7, brandTip: '성분·함량 비교 콘텐츠로 신뢰 확보. 선물포장 옵션.' },
+      { name: '하기스 내츄럴케어플러스 물티슈 72매×10입', reason: '맘큐 판매 중. 출산 준비물 필수템으로 번들 구성품 활용도 높음.', urgency: 'low', category: 'b_wipe', priceRange: { min: 17430, max: 17430 }, prepDays: 3, brandTip: '기저귀·산모팬티 번들 구성품으로 배치.' },
+    ],
+    checklist: [
+      { d: -2, task: '"임산부의 날" 기획전 배너·상세 제작 + 번들 구성 확정', done: false },
+      { d: 0, task: '기획전 오픈 + 임신 중 회원 세그먼트 CRM 쿠폰 발송', done: false },
+      { d: 4, task: '맘큐 커뮤니티 "임산부의 날 응원" 사연·후기 이벤트 오픈', done: false },
+      { d: 8, task: '10/10 임산부의 날 당일 메인 슬롯 교체 + 카카오 채널 푸시', done: false },
+      { d: 10, task: '성과 점검 — 신규 임산부 회원 수·번들 비율 확인', done: false },
+    ],
+    pro: '임산부의 날은 매출보다 "출산 전 회원 확보"가 목표입니다. 튼살크림·엽산으로 임신 중 고객을 먼저 맘큐로 데려오고, 디펜드 맘스 안심 팬티·하기스 1단계 번들로 출산 후 재구매 동선을 미리 깔아두세요.',
+    platformTips: {
+      momq: { tip: '임신 중 회원 세그먼트 CRM 쿠폰, 디펜드 맘스+하기스 1단계+물티슈 출산 준비 번들, 세트 가격 10% 수준 사은품, 커뮤니티 응원 사연 이벤트. 맘큐 주채널.', action: '임산부 회원 CRM + 출산 준비 번들' },
+      naver: { tip: '"임산부의 날 선물", "튼살크림", "출산 준비물" 쇼핑검색광고 입찰. 10/5~10/10 집중.', action: '임산부 선물 키워드 광고' },
+      coupang: { tip: '로켓배송 산모팬티·튼살크림 재고 선확보. 임산부의 날 주간 광고 상향.', action: '로켓 재고 선확보 + 광고 상향' },
+    },
+  },
+  {
     id: 'e-halloween-2026', title: '핼러윈', type: 'holiday',
     start: '2026-10-31', end: '2026-10-31',
     categories: ['b_toy', 'b_fashion'],

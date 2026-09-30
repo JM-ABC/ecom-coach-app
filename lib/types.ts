@@ -37,9 +37,9 @@ export interface MarketingEvent {
   categories: string[];
   platforms: string[];
   summary: string;
-  trendScore: number;
-  search: string;
-  gmv: string;
+  trendScore?: number;
+  search?: string;
+  gmv?: string;
   products: Product[];
   checklist: ChecklistItem[];
   pro: string;
@@ -72,7 +72,7 @@ export interface PlatformMeta {
 export interface PlatformInsight {
   tip: string;
   action: string;
-  metric: string;
+  metric?: string;
 }
 
 export type LifecycleTrigger =
