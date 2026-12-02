@@ -1,6 +1,6 @@
 import type { MarketingEvent, LifecycleReco } from '../lib/types';
 
-export const EVENTS: MarketingEvent[] = [
+const EVENTS_2026: MarketingEvent[] = [
   {
     id: 'e-newborn-prep', title: '신생아·수유·이유기 준비 시즌', type: 'season',
     start: '2026-01-15', end: '2026-03-15',
@@ -1287,6 +1287,37 @@ export const EVENTS: MarketingEvent[] = [
     },
   },
 ];
+
+// ── 2027년 행사 ─────────────────────────────────────────────
+// 2026년 행사를 1년 뒤로 옮겨 만든다. 날짜가 해마다 같은 시즌, 기념일은 그대로 옮기고,
+// 음력 명절은 실제 2027년 날짜로, 날짜가 바뀌는 플랫폼 행사는 확정된 것만 넣는다.
+// 새해가 되면 같은 방식으로 다음 해를 추가한다.
+
+/** 2027년에 다시 넣지 않는 행사: 2026년에만 있었던 선거, 아직 날짜가 정해지지 않은 자사 행사 */
+const SKIP_IN_2027 = new Set(['e-local-election-day', 'e-momq-grand-sale']);
+
+/** 2027년 날짜를 직접 정하는 행사 (YYYY-MM-DD) */
+const DATES_2027: Record<string, { start: string; end: string }> = {
+  'e-chuseok-2026':        { start: '2027-09-13', end: '2027-09-16' }, // 추석 연휴 9/14(화)~9/16(목), 하루 전부터
+  'e-chuseok-kitchen-clean': { start: '2027-08-29', end: '2027-09-12' }, // 추석 2주 전
+  'e-chuseok-senior-care':   { start: '2027-08-29', end: '2027-09-12' },
+  'e-blackfriday-2026':    { start: '2027-11-26', end: '2027-11-29' }, // 미국 추수감사절(11/25) 다음 날
+};
+
+function nextYear(date: string): string {
+  const [y, rest] = [Number(date.slice(0, 4)), date.slice(4)];
+  return `${y + 1}${rest}`;
+}
+
+const EVENTS_2027: MarketingEvent[] = EVENTS_2026
+  .filter(e => !SKIP_IN_2027.has(e.id))
+  .map(e => {
+    const dates = DATES_2027[e.id] ?? { start: nextYear(e.start), end: nextYear(e.end) };
+    const id = e.id.includes('2026') ? e.id.replace('2026', '2027') : `${e.id}-2027`;
+    return { ...e, id, ...dates };
+  });
+
+export const EVENTS: MarketingEvent[] = [...EVENTS_2026, ...EVENTS_2027];
 
 export const AUTO_TREND_FALLBACK_PRODUCT = {
   name: '하기스 기저귀 대용량',

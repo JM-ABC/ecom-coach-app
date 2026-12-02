@@ -5,14 +5,16 @@ import { VERTICAL_TREND_QUERIES } from '@/brand/trend-queries';
 const NAVER_NEWS_URL = 'https://openapi.naver.com/v1/search/news.json';
 
 // 플랫폼별 검색 쿼리
+// eventKeywords: 기사가 이 행사 이야기인지 판단하는 행사명. 플랫폼 이름만 나온 기사(예: 카카오프렌즈 포토존,
+// 쿠팡 수사 기사)가 행사로 잡히지 않도록, 플랫폼 이름과 함께 이 중 하나가 기사에 있어야 한다.
 const QUERIES = [
-  { query: '쿠팡 메가위크 날짜', platform: 'coupang', title: '쿠팡 메가위크' },
-  { query: '쿠팡 로켓와우 행사', platform: 'coupang', title: '쿠팡 와우 행사' },
-  { query: 'G마켓 빅스마일데이', platform: 'gmarket', title: 'G마켓 빅스마일데이' },
-  { query: '11번가 십일절 행사', platform: '11st', title: '11번가 십일절' },
-  { query: '네이버 쇼핑 빅세일', platform: 'naver', title: '네이버 쇼핑 빅세일' },
-  { query: '카카오 선물하기 행사', platform: 'kakao', title: '카카오 선물하기 행사' },
-  { query: '위메프 특가데이', platform: 'wemakeprice', title: '위메프 특가' },
+  { query: '쿠팡 메가위크 날짜', platform: 'coupang', title: '쿠팡 메가위크', eventKeywords: ['메가위크'] },
+  { query: '쿠팡 로켓와우 행사', platform: 'coupang', title: '쿠팡 와우 행사', eventKeywords: ['와우'] },
+  { query: 'G마켓 빅스마일데이', platform: 'gmarket', title: 'G마켓 빅스마일데이', eventKeywords: ['빅스마일'] },
+  { query: '11번가 십일절 행사', platform: '11st', title: '11번가 십일절', eventKeywords: ['십일절'] },
+  { query: '네이버 쇼핑 빅세일', platform: 'naver', title: '네이버 쇼핑 빅세일', eventKeywords: ['빅세일'] },
+  { query: '카카오 선물하기 행사', platform: 'kakao', title: '카카오 선물하기 행사', eventKeywords: ['선물하기'] },
+  { query: '위메프 특가데이', platform: 'wemakeprice', title: '위메프 특가', eventKeywords: ['특가'] },
 ];
 
 // 이커머스 공통 소비 트렌드 쿼리 (브랜드/버티컬 무관 — 어떤 브랜드로 복제해도 유지)
@@ -177,15 +179,20 @@ export async function GET() {
           coupang: ['쿠팡'],
           gmarket: ['G마켓', 'g마켓', '지마켓'],
           '11st': ['11번가'],
-          naver: ['네이버 쇼핑', '네이버쇼핑'],
-          kakao: ['카카오', '선물하기'],
+          naver: ['네이버'],
+          kakao: ['카카오'],
           wemakeprice: ['위메프'],
         };
         const kws = platformKeywords[q.platform] ?? [];
         if (!kws.some(kw => fullText.includes(kw))) continue;
+        // 행사명이 기사에 없으면 이 행사 기사가 아니다
+        if (!q.eventKeywords.some(kw => fullText.includes(kw))) continue;
 
         const dateResult = extractDates(fullText, item.pubDate);
         if (!dateResult) continue;
+        // 날짜를 못 찾은 기사(low)는 다른 소식 속에 행사가 지나가듯 언급된 경우가 많다.
+        // 이럴 때는 제목에 행사명이 있어야 행사 기사로 본다.
+        if (dateResult.confidence === 'low' && !q.eventKeywords.some(kw => title.includes(kw))) continue;
 
         const key = `${q.platform}-${dateResult.start}`;
         if (seenTitles.has(key)) continue;
