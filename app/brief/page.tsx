@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type CSSProperties } from 'react';
+import { useState, useEffect, type CSSProperties } from 'react';
 import { EVENTS } from '@/lib/data';
 import { BRAND } from '@/brand/config';
 import { TREND_KEYWORD_GROUPS } from '@/brand/trend-keywords';
@@ -176,7 +176,7 @@ function AiSummaryBlock({ text }: { text: string }) {
   );
 }
 
-export default function BriefPage() {
+function BriefPageContent() {
   const [selectedCats, setSelectedCats] = useState<Set<string>>(new Set(['b_diaper']));
   const [selectedPlats, setSelectedPlats] = useState<Set<string>>(new Set(['coupang', 'naver', BRAND.id]));
   const [loading, setLoading] = useState(false);
@@ -726,4 +726,12 @@ export default function BriefPage() {
       )}
     </div>
   );
+}
+
+// D-day와 다가오는 행사는 오늘 날짜로 계산한다. 서버가 미리 만들어 두면 배포한 날 기준으로 굳어
+// 브라우저 화면과 어긋나므로(React #418), 브라우저에 붙은 뒤에만 그린다.
+export default function BriefPage() {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => { setMounted(true); }, []);
+  return mounted ? <BriefPageContent /> : null;
 }

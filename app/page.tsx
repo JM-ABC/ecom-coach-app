@@ -1,8 +1,8 @@
 'use client';
 
 import { useState } from 'react';
+import dynamic from 'next/dynamic';
 import Sidebar from '@/components/Sidebar';
-import MarketingCalendar from '@/components/calendar/MarketingCalendar';
 import ProductNameOptimizer from '@/components/tabs/ProductNameOptimizer';
 import CopyGenerator from '@/components/tabs/CopyGenerator';
 import DetailPageDesign from '@/components/tabs/DetailPageDesign';
@@ -20,6 +20,13 @@ const mobileTabs: { id: TabId; label: string; icon: string; disabled?: boolean }
   { id: 'insights',     label: '인사이트', icon: 'trending' },
   { id: 'trend-report', label: '리포트',  icon: 'layout' },
 ];
+
+// 캘린더는 오늘 날짜(TODAY)로 그린다. 서버가 미리 만들어 두면 배포한 날 날짜로 굳어
+// 브라우저 화면과 어긋나므로(React #418), 브라우저에서만 그린다.
+const MarketingCalendar = dynamic(() => import('@/components/calendar/MarketingCalendar'), {
+  ssr: false,
+  loading: () => <div style={{ flex: 1 }} />,
+});
 
 export default function Home() {
   const [tab, setTab] = useState<TabId>('calendar');
