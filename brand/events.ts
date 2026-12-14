@@ -3,7 +3,7 @@ import type { MarketingEvent, LifecycleReco } from '../lib/types';
 const EVENTS_2026: MarketingEvent[] = [
   {
     id: 'e-newborn-prep', title: '신생아·수유·이유기 준비 시즌', type: 'season',
-    start: '2027-01-04', end: '2027-03-15',
+    start: '2026-01-15', end: '2026-03-15',
     categories: ['b_feed', 'b_wean', 'b_diaper', 'b_wipe', 'b_bath', 'l_sanitary'],
     platforms: ['momq', 'coupang', 'naver'],
     summary: '출산 후 신생아 필수품 구비부터 수유기·이유기 전환까지 준비 구매가 집중됩니다. 산후조리원 퇴소 후 첫 구매 시점(출산 후 2~4주)과 이유식 시작 시점(4~6개월)이 주요 피크.',
@@ -26,7 +26,7 @@ const EVENTS_2026: MarketingEvent[] = [
   },
   {
     id: 'e-new-semester', title: '신학기·유치원 입학 시즌', type: 'season',
-    start: '2027-02-01', end: '2027-03-31',
+    start: '2026-02-16', end: '2026-03-31',
     categories: ['b_furniture', 'b_fashion', 'b_carry', 'b_toy', 'b_stroller', 'b_carseat', 'b_wean'],
     platforms: ['momq', 'coupang', 'naver'],
     summary: '3월 새학기·유치원 입학 대비 구매 집중. 맘 커뮤니티에서 "입학 선물", "유아 책가방" 검색 폭증.',
@@ -1176,6 +1176,151 @@ const EVENTS_2026: MarketingEvent[] = [
     },
   },
   {
+    id: 'e-newterm-oral-care', title: '새 학기 유아 구강관리 기획전', type: 'season',
+    start: '2026-02-15', end: '2026-03-15',
+    categories: ['l_oral'],
+    platforms: ['momq', 'naver', 'coupang'],
+    summary: '입학·새 학기를 앞두고 위생을 리셋하는 2월말~3월. 어린이 칫솔 교체·불소치약·가글을 구강 단일 카테고리로 묶은 기획전. 칫솔은 3개월 교체 주기를 정당화해 정기 묶음 구매를 유도하기 좋은 카테고리입니다.',
+    trendScore: 68, search: '+36%', gmv: '+27%',
+    products: [
+      { name: '어린이 칫솔 멀티팩 (연령별)', reason: '새 학기 위생 리셋 + 3개월 교체 주기 정당화 히어로.', urgency: 'high', category: 'l_oral', priceRange: { min: 6000, max: 18000 }, prepDays: 7, brandTip: '맘큐 단독 할인 + 불소치약과 "새 학기 구강 세트" 번들. "칫솔 3개월 교체" 콘텐츠로 멀티팩 구매 유도.' },
+      { name: '어린이 불소치약 (연령별 단계)', reason: '연령별 불소 함량 단계 수요. 칫솔과 번들 최적.', urgency: 'high', category: 'l_oral', priceRange: { min: 5000, max: 15000 }, prepDays: 7, brandTip: '"연령별 불소 가이드" 콘텐츠 연동. 칫솔과 번들 객단가 확대.' },
+      { name: '어린이 가글·구강청결제 (무알코올)', reason: '양치 보조 위생. 무알코올 안심 라인 크로스셀.', urgency: 'mid', category: 'l_oral', priceRange: { min: 5000, max: 14000 }, prepDays: 5, brandTip: '구강 세트 업셀. "삼켜도 안심 무알코올" 강조.' },
+      { name: '치실·혀클리너·칫솔 살균기', reason: '구강 위생 마무리템. 세트 객단가 확대.', urgency: 'low', category: 'l_oral', priceRange: { min: 4000, max: 20000 }, prepDays: 7, brandTip: '3만원 이상 구매 시 어린이 칫솔 사은품(히어로 단가 10%).' },
+    ],
+    checklist: [
+      { d: -14, task: '"새 학기 구강관리" 맘큐 기획전 배너 제작', done: false },
+      { d: -10, task: '네이버 기획전 신청 + 칫솔·치약 재고 확보', done: false },
+      { d: -3, task: '맘큐 메인 슬롯 교체 + 카카오 채널 푸시 예약', done: false },
+      { d: 0, task: '기획전 라이브', done: false },
+      { d: 14, task: '중간 성과 점검 — 멀티팩·구강 세트 번들 비율 확인', done: false },
+    ],
+    pro: '새 학기 구강관리는 "위생 리셋"과 "칫솔 3개월 교체 주기"가 멀티팩 구매를 정당화합니다. 연령별 단계(불소 함량) 가이드 콘텐츠로 정확한 제품 선택을 돕고, 묶음 구성으로 객단가를 확보하세요.',
+    platformTips: {
+      momq: { tip: '"칫솔 3개월 교체" 콘텐츠, 칫솔+치약 멀티팩, 연령별 불소 가이드, 어린이 칫솔 사은품(히어로 단가 10%). 맘큐 주채널.', action: '교체 주기 콘텐츠 + 구강 세트', metric: '객단가 +18% (추정치)' },
+      naver: { tip: '"어린이 칫솔", "유아 불소치약", "어린이 가글" 쇼핑검색광고 입찰. 2월말~3월 신학기 피크.', action: '유아 구강 키워드 광고 상향', metric: '검색 클릭 +32% (추정치)' },
+      coupang: { tip: '로켓배송 어린이 칫솔·치약 재고 1.5배 선확보. 신학기 시즌 광고 +20% 상향.', action: '로켓 재고 선확보 + 광고 상향', metric: '로켓 노출 +30% (추정치)' },
+    },
+  },
+  {
+    id: 'e-chuseok-senior-care', title: '명절 부모님 케어 — 성인기저귀·요실금 위생 기획전', type: 'season',
+    start: '2026-09-08', end: '2026-09-22',
+    categories: ['l_sanitary', 'l_health'],
+    platforms: ['coupang', 'naver', 'momq'],
+    summary: '추석을 앞두고 부모님·시니어 케어 용품을 구매·비축하는 명절 한정 수요. 성인기저귀·요실금 패드·위생용품을 묶은 단기 집중 기획전. 객단가가 높고 재구매가 안정적인 카테고리로, 명절 모먼트에 신규 고객을 확보하기 좋습니다.',
+    trendScore: 66, search: '+30%', gmv: '+26%',
+    products: [
+      { name: '성인기저귀 대용량 (팬티형)', reason: '명절 부모님 케어 비축 수요. 객단가 높은 히어로.', urgency: 'high', category: 'l_sanitary', priceRange: { min: 20000, max: 50000 }, prepDays: 10, brandTip: '맘큐 단독 할인 + 요실금 패드와 "부모님 케어 세트" 번들. "명절 부모님 선물·비축" 프레임. 재구매 이력 CRM 쿠폰.' },
+      { name: '요실금 패드·라이너', reason: '경증 요실금 데일리 케어. 기저귀와 번들 최적.', urgency: 'high', category: 'l_sanitary', priceRange: { min: 8000, max: 22000 }, prepDays: 7, brandTip: '"가볍게 시작하는 요실금 케어" 콘텐츠. 기저귀와 번들 객단가 확대.' },
+      { name: '시니어 위생·세정 물티슈', reason: '거동 케어 위생 소모품. 크로스셀 회전 빠름.', urgency: 'mid', category: 'l_health', priceRange: { min: 5000, max: 15000 }, prepDays: 5, brandTip: '부모님 케어 세트 업셀. "온가족 위생" 메시지.' },
+      { name: '욕창 예방 방수 패드·매트', reason: '거동 불편 케어 보조템. 세트 객단가 확대.', urgency: 'low', category: 'l_health', priceRange: { min: 10000, max: 30000 }, prepDays: 7, brandTip: '3만원 이상 구매 시 위생 물티슈 사은품(히어로 단가 10%).' },
+    ],
+    checklist: [
+      { d: -10, task: '"명절 부모님 케어" 기획전 배너 제작', done: false },
+      { d: -7, task: '네이버 기획전 신청 + 성인기저귀·요실금 패드 재고 확보', done: false },
+      { d: -5, task: '맘큐 메인 슬롯 교체 + 카카오 채널 푸시 예약', done: false },
+      { d: 0, task: '기획전 라이브 (명절 1~2주 전 비축 타이밍)', done: false },
+      { d: 7, task: '명절 직전 성과 점검 — 부모님 케어 세트 번들 비율 확인', done: false },
+    ],
+    pro: '명절은 평소 시니어 케어를 사지 않던 자녀가 부모님을 위해 구매하는 한정 모먼트입니다. "명절 부모님 선물·비축" 프레임으로 신규 고객을 확보하고, 재구매 이력은 CRM 쿠폰으로 회수하세요. 맘큐 비주력 카테고리지만 명절 한정 수요로 카테고리 확장이 가능합니다.',
+    platformTips: {
+      momq: { tip: '"명절 부모님 선물·비축" 프레임, 기저귀+패드 케어 세트, 위생 물티슈 사은품(히어로 단가 10%), 재구매 이력 CRM 쿠폰.', action: '명절 케어 세트 + CRM', metric: '신규 카테고리 유입 (추정치)' },
+      coupang: { tip: '로켓배송 성인기저귀·요실금 패드 재고 2배 선확보. 명절 1~2주 전 광고 +30% 상향.', action: '로켓 재고 선확보 + 광고 상향', metric: '로켓 노출 +40% (추정치)' },
+      naver: { tip: '"성인기저귀", "요실금 패드", "부모님 케어" 쇼핑검색광고 입찰. 명절 2주 전 집중.', action: '시니어 케어 키워드 광고 상향', metric: '검색 클릭 +28% (추정치)' },
+    },
+  },
+  {
+    id: 'e-autumn-bedding-mite-care', title: '환절기 침구·집먼지진드기 케어 기획전', type: 'season',
+    start: '2026-09-10', end: '2026-10-20',
+    categories: ['b_bedding', 'l_laundry', 'l_air'],
+    platforms: ['momq', 'coupang', 'naver'],
+    summary: '환절기 알러지·비염이 심해지며 침구 집먼지진드기 케어 수요가 집중됩니다. 진드기 제거 세탁세제·침구 살균스프레이·방진 커버를 묶은 기획전. 알러지·비염 가구를 정조준하며, 아기 침구 위생 니즈가 맘큐 타깃과 직결됩니다.',
+    trendScore: 72, search: '+40%', gmv: '+32%',
+    products: [
+      { name: '집먼지진드기 제거 세탁세제', reason: '환절기 침구 세탁 진드기 케어 핵심템. 검색 급증 히어로 소모품.', urgency: 'high', category: 'l_laundry', priceRange: { min: 9000, max: 22000 }, prepDays: 7, brandTip: '맘큐 단독 할인 + 살균스프레이와 "침구 진드기 케어 세트" 번들. "아기 침구 안심 세탁" 강조.' },
+      { name: '침구 살균·진드기 스프레이', reason: '세탁 어려운 매트리스·인형 케어. 세탁세제와 번들.', urgency: 'high', category: 'l_air', priceRange: { min: 6000, max: 16000 }, prepDays: 5, brandTip: '"빨기 힘든 곳 뿌리는 케어" 콘텐츠. 세트 객단가 확대.' },
+      { name: '방진·항알러지 침구 커버', reason: '진드기 차단 커버 교체 수요. 객단가 높은 침구 라인.', urgency: 'mid', category: 'b_bedding', priceRange: { min: 20000, max: 60000 }, prepDays: 10, brandTip: '"알러지 비염 아이 침구" 콘텐츠 연동. 케어 세트 업셀.' },
+      { name: '아기 침구 전용 저자극 세제', reason: '영유아 가구 침구 세탁 저자극 수요. 맘큐 타깃 정조준.', urgency: 'mid', category: 'l_laundry', priceRange: { min: 9000, max: 22000 }, prepDays: 7, brandTip: '3만원 이상 구매 시 살균스프레이 미니 사은품(히어로 단가 10%).' },
+    ],
+    checklist: [
+      { d: -14, task: '"환절기 침구 진드기 케어" 맘큐 기획전 배너 제작', done: false },
+      { d: -10, task: '네이버 기획전 신청 + 진드기 세제·스프레이 재고 확보', done: false },
+      { d: -3, task: '맘큐 메인 슬롯 교체 + 알러지·비염 관심 회원 CRM 예약', done: false },
+      { d: 0, task: '기획전 라이브 + CRM 발송', done: false },
+      { d: 14, task: '중간 성과 점검 — 침구 케어 세트·방진 커버 비율 확인', done: false },
+    ],
+    pro: '환절기 침구 케어는 "알러지·비염"이 구매 동기입니다. 진드기 제거 세제를 회전 히어로로, 방진 커버를 객단가 방어용으로 세우고, "빨기 힘든 곳은 스프레이"로 세탁세제와 살균스프레이를 자연스럽게 번들로 묶으세요.',
+    platformTips: {
+      momq: { tip: '"아기 침구 안심 세탁" 강조, 세탁세제+살균스프레이 세트, 알러지·비염 관심 회원 CRM, 살균스프레이 미니 사은품(히어로 단가 10%). 맘큐 주채널.', action: '침구 케어 세트 + 알러지 CRM', metric: '객단가 +20% (추정치)' },
+      coupang: { tip: '로켓배송 진드기 제거 세제·살균스프레이 재고 2배 선확보. 환절기 광고 +25% 상향.', action: '로켓 재고 선확보 + 광고 상향', metric: '로켓 노출 +40% (추정치)' },
+      naver: { tip: '"집먼지진드기 세제", "침구 살균 스프레이", "방진 커버" 쇼핑검색광고 입찰. 9월 2주~10월 1주 피크.', action: '침구 케어 키워드 광고 상향', metric: '검색 클릭 +36% (추정치)' },
+    },
+  },
+  {
+    id: 'e-summer-travel-care', title: '여름 휴가 기내·여행 케어 기획전', type: 'season',
+    start: '2026-06-25', end: '2026-08-20',
+    categories: ['l_body', 'l_tissue', 'b_carry', 'b_wipe'],
+    platforms: ['momq', 'coupang', 'naver'],
+    summary: '여름 휴가·해외여행 수요 급증기. 기내 습도가 10~20%로 매우 낮아 "기내 가습·수분 마스크"가 SNS에서 뜨는 신흥 트렌드입니다. 수분 마스크팩·미스트·여행용 미니 키트를 여행 케어 단독 테마로 묶고, 맘큐 강점인 아기 여행 위생 키트를 함께 배치합니다.',
+    trendScore: 80, search: '+60%', gmv: '+45%',
+    products: [
+      { name: '기내 수분 마스크팩 (건조 케어)', reason: '기내 저습도 건조 대응. SNS "비행기 마스크" 트렌드로 여행 전 선구매 급증.', urgency: 'high', category: 'l_body', priceRange: { min: 6000, max: 20000 }, prepDays: 7, brandTip: '맘큐 단독 할인 + 미스트와 "기내 수분 케어 세트" 번들. "장거리 비행 건조 탈출" 카피. 출국 전 구매 타이밍 CRM 발송.' },
+      { name: '휴대용 수분 미스트·진정 스프레이', reason: '기내·야외 수시 수분 보충. 마스크와 번들 최적, 회전 빠른 소모품.', urgency: 'high', category: 'l_body', priceRange: { min: 5000, max: 15000 }, prepDays: 7, brandTip: '수분 마스크와 "기내 케어 2종" 번들. 100ml 이하 기내 반입 가능 용량 강조.' },
+      { name: '여행용 미니 토일러트리 키트 (샴푸·바디워시)', reason: '여행 필수 미니 용량. 100ml 이하 기내 반입 수요.', urgency: 'mid', category: 'l_body', priceRange: { min: 8000, max: 22000 }, prepDays: 7, brandTip: '"기내 반입 OK 미니 키트" 구성. 마스크·미스트와 여행 케어 풀세트 업셀.' },
+      { name: '아기 여행 위생 키트 (휴대 물티슈·기저귀 휴대팩)', reason: '맘큐 강점 — 아이 동반 여행 위생 필수. 유아 가구 정조준.', urgency: 'mid', category: 'b_wipe', priceRange: { min: 6000, max: 18000 }, prepDays: 7, brandTip: '"아이와 떠나는 여행 준비물" 커뮤니티 콘텐츠 연동. 3만원 이상 구매 시 휴대용 물티슈 사은품(히어로 단가 10%).' },
+      { name: '휴대용 항균 물티슈·손소독 (여행 위생)', reason: '여행지 위생 필수, 가방 비치 소모품. 회전 빠름.', urgency: 'low', category: 'l_tissue', priceRange: { min: 3000, max: 10000 }, prepDays: 5, brandTip: '여행 케어 세트 크로스셀. 어른+아이 공용 멀티팩.' },
+    ],
+    checklist: [
+      { d: -14, task: '"여름 휴가 기내·여행 케어" 맘큐 기획전 배너 제작', done: false },
+      { d: -10, task: '네이버 기획전 신청 (6/25 노출 목표)', done: false },
+      { d: -7, task: '수분 마스크·미스트·여행 미니 키트 재고 2주치 확보', done: false },
+      { d: -3, task: '맘큐 메인 슬롯 교체 + "여행 가는 회원" 세그먼트 CRM 예약', done: false },
+      { d: 0, task: '맘큐 기획전 라이브 + CRM 발송', done: false },
+      { d: 0, task: '"출국 전 챙기세요" 여름 휴가 시즌 앱 푸시 세팅', done: false },
+      { d: 20, task: '중간 성과 점검 — 기내 케어 세트 번들 비율 확인', done: false },
+    ],
+    pro: '기내 수분 마스크는 "비행기 건조"라는 명확한 페인포인트가 SNS 검색을 만드는 신흥 트렌드입니다. 100ml 이하 기내 반입 가능 용량을 전면에 내세우고, 맘큐 강점인 "아이와 떠나는 여행 위생 키트"를 함께 묶으면 유아 동반 여행 가구를 정조준할 수 있습니다. 기존 "여름 휴가 시즌"(물놀이 중심)과 별도로 여행 케어 검색 인텐트를 공략하세요.',
+    platformTips: {
+      momq: { tip: '"여행 가는 회원" 세그먼트 CRM, 기내 수분 케어 2종 번들, 아이 여행 위생 키트, 휴대용 물티슈 사은품(히어로 단가 10%). 맘큐 주채널.', action: '여행 세그먼트 CRM + 기내 케어 세트', metric: '객단가 +20% (추정치)' },
+      coupang: { tip: '로켓배송 수분 마스크·미스트 재고 2배 선확보. 여름 휴가 성수기 광고 +30% 상향.', action: '로켓 재고 선확보 + 광고 상향', metric: '로켓 노출 +45% (추정치)' },
+      naver: { tip: '"기내 수분 마스크", "비행기 마스크팩", "여행용 미니 키트" 쇼핑검색광고 입찰. 7월 휴가 성수기 피크.', action: '여행 케어 키워드 광고 상향', metric: '검색 클릭 +50% (추정치)' },
+    },
+  },
+];
+
+// ── 2027년 행사 ─────────────────────────────────────────────
+// 2026년 행사를 1년 뒤로 옮겨 만든다. 날짜가 해마다 같은 시즌, 기념일은 그대로 옮기고,
+// 음력 명절은 실제 2027년 날짜로, 날짜가 바뀌는 플랫폼 행사는 확정된 것만 넣는다.
+// 새해가 되면 같은 방식으로 다음 해를 추가한다.
+
+/** 2027년에 다시 넣지 않는 행사: 2026년에만 있었던 선거, 아직 날짜가 정해지지 않은 자사 행사 */
+const SKIP_IN_2027 = new Set(['e-local-election-day', 'e-momq-grand-sale']);
+
+/** 2027년 날짜를 직접 정하는 행사 (YYYY-MM-DD) */
+const DATES_2027: Record<string, { start: string; end: string }> = {
+  'e-chuseok-2026':        { start: '2027-09-13', end: '2027-09-16' }, // 추석 연휴 9/14(화)~9/16(목), 하루 전부터
+  'e-chuseok-kitchen-clean': { start: '2027-08-29', end: '2027-09-12' }, // 추석 2주 전
+  'e-chuseok-senior-care':   { start: '2027-08-29', end: '2027-09-12' },
+  'e-new-semester':        { start: '2027-02-01', end: '2027-03-31' }, // 어린이집 준비물 구매가 2월 초부터라 앞당김
+  'e-blackfriday-2026':    { start: '2027-11-26', end: '2027-11-29' }, // 미국 추수감사절(11/25) 다음 날
+};
+
+function nextYear(date: string): string {
+  const [y, rest] = [Number(date.slice(0, 4)), date.slice(4)];
+  return `${y + 1}${rest}`;
+}
+
+const EVENTS_2027: MarketingEvent[] = EVENTS_2026
+  .filter(e => !SKIP_IN_2027.has(e.id))
+  .map(e => {
+    const dates = DATES_2027[e.id] ?? { start: nextYear(e.start), end: nextYear(e.end) };
+    const id = e.id.includes('2026') ? e.id.replace('2026', '2027') : `${e.id}-2027`;
+    return { ...e, id, ...dates };
+  });
+
+/** 2027년에만 넣는 행사: 설처럼 해마다 날짜가 다른 음력 행사와 2027년 1~2월에 새로 기획한 행사 */
+const EVENTS_2027_ONLY: MarketingEvent[] = [
+  {
     id: 'e-newyear-stockup-2027', title: '새해 첫 비축 — 기저귀·물티슈 대용량 기획전', type: 'season',
     start: '2027-01-02', end: '2027-01-15',
     categories: ['b_diaper', 'b_wipe', 'l_tissue'],
@@ -1399,149 +1544,9 @@ const EVENTS_2026: MarketingEvent[] = [
       coupang: { tip: '밸런타인 시즌 뷰티·바디 카테고리 광고 상향.', action: '바디케어 광고 상향', metric: '노출 +22% (추정치)' },
     },
   },
-  {
-    id: 'e-newterm-oral-care', title: '새 학기 유아 구강관리 기획전', type: 'season',
-    start: '2027-02-15', end: '2027-03-15',
-    categories: ['l_oral'],
-    platforms: ['momq', 'naver', 'coupang'],
-    summary: '입학·새 학기를 앞두고 위생을 리셋하는 2월말~3월. 어린이 칫솔 교체·불소치약·가글을 구강 단일 카테고리로 묶은 기획전. 칫솔은 3개월 교체 주기를 정당화해 정기 묶음 구매를 유도하기 좋은 카테고리입니다.',
-    trendScore: 68, search: '+36%', gmv: '+27%',
-    products: [
-      { name: '어린이 칫솔 멀티팩 (연령별)', reason: '새 학기 위생 리셋 + 3개월 교체 주기 정당화 히어로.', urgency: 'high', category: 'l_oral', priceRange: { min: 6000, max: 18000 }, prepDays: 7, brandTip: '맘큐 단독 할인 + 불소치약과 "새 학기 구강 세트" 번들. "칫솔 3개월 교체" 콘텐츠로 멀티팩 구매 유도.' },
-      { name: '어린이 불소치약 (연령별 단계)', reason: '연령별 불소 함량 단계 수요. 칫솔과 번들 최적.', urgency: 'high', category: 'l_oral', priceRange: { min: 5000, max: 15000 }, prepDays: 7, brandTip: '"연령별 불소 가이드" 콘텐츠 연동. 칫솔과 번들 객단가 확대.' },
-      { name: '어린이 가글·구강청결제 (무알코올)', reason: '양치 보조 위생. 무알코올 안심 라인 크로스셀.', urgency: 'mid', category: 'l_oral', priceRange: { min: 5000, max: 14000 }, prepDays: 5, brandTip: '구강 세트 업셀. "삼켜도 안심 무알코올" 강조.' },
-      { name: '치실·혀클리너·칫솔 살균기', reason: '구강 위생 마무리템. 세트 객단가 확대.', urgency: 'low', category: 'l_oral', priceRange: { min: 4000, max: 20000 }, prepDays: 7, brandTip: '3만원 이상 구매 시 어린이 칫솔 사은품(히어로 단가 10%).' },
-    ],
-    checklist: [
-      { d: -14, task: '"새 학기 구강관리" 맘큐 기획전 배너 제작', done: false },
-      { d: -10, task: '네이버 기획전 신청 + 칫솔·치약 재고 확보', done: false },
-      { d: -3, task: '맘큐 메인 슬롯 교체 + 카카오 채널 푸시 예약', done: false },
-      { d: 0, task: '기획전 라이브', done: false },
-      { d: 14, task: '중간 성과 점검 — 멀티팩·구강 세트 번들 비율 확인', done: false },
-    ],
-    pro: '새 학기 구강관리는 "위생 리셋"과 "칫솔 3개월 교체 주기"가 멀티팩 구매를 정당화합니다. 연령별 단계(불소 함량) 가이드 콘텐츠로 정확한 제품 선택을 돕고, 묶음 구성으로 객단가를 확보하세요.',
-    platformTips: {
-      momq: { tip: '"칫솔 3개월 교체" 콘텐츠, 칫솔+치약 멀티팩, 연령별 불소 가이드, 어린이 칫솔 사은품(히어로 단가 10%). 맘큐 주채널.', action: '교체 주기 콘텐츠 + 구강 세트', metric: '객단가 +18% (추정치)' },
-      naver: { tip: '"어린이 칫솔", "유아 불소치약", "어린이 가글" 쇼핑검색광고 입찰. 2월말~3월 신학기 피크.', action: '유아 구강 키워드 광고 상향', metric: '검색 클릭 +32% (추정치)' },
-      coupang: { tip: '로켓배송 어린이 칫솔·치약 재고 1.5배 선확보. 신학기 시즌 광고 +20% 상향.', action: '로켓 재고 선확보 + 광고 상향', metric: '로켓 노출 +30% (추정치)' },
-    },
-  },
-  {
-    id: 'e-chuseok-senior-care', title: '명절 부모님 케어 — 성인기저귀·요실금 위생 기획전', type: 'season',
-    start: '2026-09-08', end: '2026-09-22',
-    categories: ['l_sanitary', 'l_health'],
-    platforms: ['coupang', 'naver', 'momq'],
-    summary: '추석을 앞두고 부모님·시니어 케어 용품을 구매·비축하는 명절 한정 수요. 성인기저귀·요실금 패드·위생용품을 묶은 단기 집중 기획전. 객단가가 높고 재구매가 안정적인 카테고리로, 명절 모먼트에 신규 고객을 확보하기 좋습니다.',
-    trendScore: 66, search: '+30%', gmv: '+26%',
-    products: [
-      { name: '성인기저귀 대용량 (팬티형)', reason: '명절 부모님 케어 비축 수요. 객단가 높은 히어로.', urgency: 'high', category: 'l_sanitary', priceRange: { min: 20000, max: 50000 }, prepDays: 10, brandTip: '맘큐 단독 할인 + 요실금 패드와 "부모님 케어 세트" 번들. "명절 부모님 선물·비축" 프레임. 재구매 이력 CRM 쿠폰.' },
-      { name: '요실금 패드·라이너', reason: '경증 요실금 데일리 케어. 기저귀와 번들 최적.', urgency: 'high', category: 'l_sanitary', priceRange: { min: 8000, max: 22000 }, prepDays: 7, brandTip: '"가볍게 시작하는 요실금 케어" 콘텐츠. 기저귀와 번들 객단가 확대.' },
-      { name: '시니어 위생·세정 물티슈', reason: '거동 케어 위생 소모품. 크로스셀 회전 빠름.', urgency: 'mid', category: 'l_health', priceRange: { min: 5000, max: 15000 }, prepDays: 5, brandTip: '부모님 케어 세트 업셀. "온가족 위생" 메시지.' },
-      { name: '욕창 예방 방수 패드·매트', reason: '거동 불편 케어 보조템. 세트 객단가 확대.', urgency: 'low', category: 'l_health', priceRange: { min: 10000, max: 30000 }, prepDays: 7, brandTip: '3만원 이상 구매 시 위생 물티슈 사은품(히어로 단가 10%).' },
-    ],
-    checklist: [
-      { d: -10, task: '"명절 부모님 케어" 기획전 배너 제작', done: false },
-      { d: -7, task: '네이버 기획전 신청 + 성인기저귀·요실금 패드 재고 확보', done: false },
-      { d: -5, task: '맘큐 메인 슬롯 교체 + 카카오 채널 푸시 예약', done: false },
-      { d: 0, task: '기획전 라이브 (명절 1~2주 전 비축 타이밍)', done: false },
-      { d: 7, task: '명절 직전 성과 점검 — 부모님 케어 세트 번들 비율 확인', done: false },
-    ],
-    pro: '명절은 평소 시니어 케어를 사지 않던 자녀가 부모님을 위해 구매하는 한정 모먼트입니다. "명절 부모님 선물·비축" 프레임으로 신규 고객을 확보하고, 재구매 이력은 CRM 쿠폰으로 회수하세요. 맘큐 비주력 카테고리지만 명절 한정 수요로 카테고리 확장이 가능합니다.',
-    platformTips: {
-      momq: { tip: '"명절 부모님 선물·비축" 프레임, 기저귀+패드 케어 세트, 위생 물티슈 사은품(히어로 단가 10%), 재구매 이력 CRM 쿠폰.', action: '명절 케어 세트 + CRM', metric: '신규 카테고리 유입 (추정치)' },
-      coupang: { tip: '로켓배송 성인기저귀·요실금 패드 재고 2배 선확보. 명절 1~2주 전 광고 +30% 상향.', action: '로켓 재고 선확보 + 광고 상향', metric: '로켓 노출 +40% (추정치)' },
-      naver: { tip: '"성인기저귀", "요실금 패드", "부모님 케어" 쇼핑검색광고 입찰. 명절 2주 전 집중.', action: '시니어 케어 키워드 광고 상향', metric: '검색 클릭 +28% (추정치)' },
-    },
-  },
-  {
-    id: 'e-autumn-bedding-mite-care', title: '환절기 침구·집먼지진드기 케어 기획전', type: 'season',
-    start: '2026-09-10', end: '2026-10-20',
-    categories: ['b_bedding', 'l_laundry', 'l_air'],
-    platforms: ['momq', 'coupang', 'naver'],
-    summary: '환절기 알러지·비염이 심해지며 침구 집먼지진드기 케어 수요가 집중됩니다. 진드기 제거 세탁세제·침구 살균스프레이·방진 커버를 묶은 기획전. 알러지·비염 가구를 정조준하며, 아기 침구 위생 니즈가 맘큐 타깃과 직결됩니다.',
-    trendScore: 72, search: '+40%', gmv: '+32%',
-    products: [
-      { name: '집먼지진드기 제거 세탁세제', reason: '환절기 침구 세탁 진드기 케어 핵심템. 검색 급증 히어로 소모품.', urgency: 'high', category: 'l_laundry', priceRange: { min: 9000, max: 22000 }, prepDays: 7, brandTip: '맘큐 단독 할인 + 살균스프레이와 "침구 진드기 케어 세트" 번들. "아기 침구 안심 세탁" 강조.' },
-      { name: '침구 살균·진드기 스프레이', reason: '세탁 어려운 매트리스·인형 케어. 세탁세제와 번들.', urgency: 'high', category: 'l_air', priceRange: { min: 6000, max: 16000 }, prepDays: 5, brandTip: '"빨기 힘든 곳 뿌리는 케어" 콘텐츠. 세트 객단가 확대.' },
-      { name: '방진·항알러지 침구 커버', reason: '진드기 차단 커버 교체 수요. 객단가 높은 침구 라인.', urgency: 'mid', category: 'b_bedding', priceRange: { min: 20000, max: 60000 }, prepDays: 10, brandTip: '"알러지 비염 아이 침구" 콘텐츠 연동. 케어 세트 업셀.' },
-      { name: '아기 침구 전용 저자극 세제', reason: '영유아 가구 침구 세탁 저자극 수요. 맘큐 타깃 정조준.', urgency: 'mid', category: 'l_laundry', priceRange: { min: 9000, max: 22000 }, prepDays: 7, brandTip: '3만원 이상 구매 시 살균스프레이 미니 사은품(히어로 단가 10%).' },
-    ],
-    checklist: [
-      { d: -14, task: '"환절기 침구 진드기 케어" 맘큐 기획전 배너 제작', done: false },
-      { d: -10, task: '네이버 기획전 신청 + 진드기 세제·스프레이 재고 확보', done: false },
-      { d: -3, task: '맘큐 메인 슬롯 교체 + 알러지·비염 관심 회원 CRM 예약', done: false },
-      { d: 0, task: '기획전 라이브 + CRM 발송', done: false },
-      { d: 14, task: '중간 성과 점검 — 침구 케어 세트·방진 커버 비율 확인', done: false },
-    ],
-    pro: '환절기 침구 케어는 "알러지·비염"이 구매 동기입니다. 진드기 제거 세제를 회전 히어로로, 방진 커버를 객단가 방어용으로 세우고, "빨기 힘든 곳은 스프레이"로 세탁세제와 살균스프레이를 자연스럽게 번들로 묶으세요.',
-    platformTips: {
-      momq: { tip: '"아기 침구 안심 세탁" 강조, 세탁세제+살균스프레이 세트, 알러지·비염 관심 회원 CRM, 살균스프레이 미니 사은품(히어로 단가 10%). 맘큐 주채널.', action: '침구 케어 세트 + 알러지 CRM', metric: '객단가 +20% (추정치)' },
-      coupang: { tip: '로켓배송 진드기 제거 세제·살균스프레이 재고 2배 선확보. 환절기 광고 +25% 상향.', action: '로켓 재고 선확보 + 광고 상향', metric: '로켓 노출 +40% (추정치)' },
-      naver: { tip: '"집먼지진드기 세제", "침구 살균 스프레이", "방진 커버" 쇼핑검색광고 입찰. 9월 2주~10월 1주 피크.', action: '침구 케어 키워드 광고 상향', metric: '검색 클릭 +36% (추정치)' },
-    },
-  },
-  {
-    id: 'e-summer-travel-care', title: '여름 휴가 기내·여행 케어 기획전', type: 'season',
-    start: '2026-06-25', end: '2026-08-20',
-    categories: ['l_body', 'l_tissue', 'b_carry', 'b_wipe'],
-    platforms: ['momq', 'coupang', 'naver'],
-    summary: '여름 휴가·해외여행 수요 급증기. 기내 습도가 10~20%로 매우 낮아 "기내 가습·수분 마스크"가 SNS에서 뜨는 신흥 트렌드입니다. 수분 마스크팩·미스트·여행용 미니 키트를 여행 케어 단독 테마로 묶고, 맘큐 강점인 아기 여행 위생 키트를 함께 배치합니다.',
-    trendScore: 80, search: '+60%', gmv: '+45%',
-    products: [
-      { name: '기내 수분 마스크팩 (건조 케어)', reason: '기내 저습도 건조 대응. SNS "비행기 마스크" 트렌드로 여행 전 선구매 급증.', urgency: 'high', category: 'l_body', priceRange: { min: 6000, max: 20000 }, prepDays: 7, brandTip: '맘큐 단독 할인 + 미스트와 "기내 수분 케어 세트" 번들. "장거리 비행 건조 탈출" 카피. 출국 전 구매 타이밍 CRM 발송.' },
-      { name: '휴대용 수분 미스트·진정 스프레이', reason: '기내·야외 수시 수분 보충. 마스크와 번들 최적, 회전 빠른 소모품.', urgency: 'high', category: 'l_body', priceRange: { min: 5000, max: 15000 }, prepDays: 7, brandTip: '수분 마스크와 "기내 케어 2종" 번들. 100ml 이하 기내 반입 가능 용량 강조.' },
-      { name: '여행용 미니 토일러트리 키트 (샴푸·바디워시)', reason: '여행 필수 미니 용량. 100ml 이하 기내 반입 수요.', urgency: 'mid', category: 'l_body', priceRange: { min: 8000, max: 22000 }, prepDays: 7, brandTip: '"기내 반입 OK 미니 키트" 구성. 마스크·미스트와 여행 케어 풀세트 업셀.' },
-      { name: '아기 여행 위생 키트 (휴대 물티슈·기저귀 휴대팩)', reason: '맘큐 강점 — 아이 동반 여행 위생 필수. 유아 가구 정조준.', urgency: 'mid', category: 'b_wipe', priceRange: { min: 6000, max: 18000 }, prepDays: 7, brandTip: '"아이와 떠나는 여행 준비물" 커뮤니티 콘텐츠 연동. 3만원 이상 구매 시 휴대용 물티슈 사은품(히어로 단가 10%).' },
-      { name: '휴대용 항균 물티슈·손소독 (여행 위생)', reason: '여행지 위생 필수, 가방 비치 소모품. 회전 빠름.', urgency: 'low', category: 'l_tissue', priceRange: { min: 3000, max: 10000 }, prepDays: 5, brandTip: '여행 케어 세트 크로스셀. 어른+아이 공용 멀티팩.' },
-    ],
-    checklist: [
-      { d: -14, task: '"여름 휴가 기내·여행 케어" 맘큐 기획전 배너 제작', done: false },
-      { d: -10, task: '네이버 기획전 신청 (6/25 노출 목표)', done: false },
-      { d: -7, task: '수분 마스크·미스트·여행 미니 키트 재고 2주치 확보', done: false },
-      { d: -3, task: '맘큐 메인 슬롯 교체 + "여행 가는 회원" 세그먼트 CRM 예약', done: false },
-      { d: 0, task: '맘큐 기획전 라이브 + CRM 발송', done: false },
-      { d: 0, task: '"출국 전 챙기세요" 여름 휴가 시즌 앱 푸시 세팅', done: false },
-      { d: 20, task: '중간 성과 점검 — 기내 케어 세트 번들 비율 확인', done: false },
-    ],
-    pro: '기내 수분 마스크는 "비행기 건조"라는 명확한 페인포인트가 SNS 검색을 만드는 신흥 트렌드입니다. 100ml 이하 기내 반입 가능 용량을 전면에 내세우고, 맘큐 강점인 "아이와 떠나는 여행 위생 키트"를 함께 묶으면 유아 동반 여행 가구를 정조준할 수 있습니다. 기존 "여름 휴가 시즌"(물놀이 중심)과 별도로 여행 케어 검색 인텐트를 공략하세요.',
-    platformTips: {
-      momq: { tip: '"여행 가는 회원" 세그먼트 CRM, 기내 수분 케어 2종 번들, 아이 여행 위생 키트, 휴대용 물티슈 사은품(히어로 단가 10%). 맘큐 주채널.', action: '여행 세그먼트 CRM + 기내 케어 세트', metric: '객단가 +20% (추정치)' },
-      coupang: { tip: '로켓배송 수분 마스크·미스트 재고 2배 선확보. 여름 휴가 성수기 광고 +30% 상향.', action: '로켓 재고 선확보 + 광고 상향', metric: '로켓 노출 +45% (추정치)' },
-      naver: { tip: '"기내 수분 마스크", "비행기 마스크팩", "여행용 미니 키트" 쇼핑검색광고 입찰. 7월 휴가 성수기 피크.', action: '여행 케어 키워드 광고 상향', metric: '검색 클릭 +50% (추정치)' },
-    },
-  },
 ];
 
-// ── 2027년 행사 ─────────────────────────────────────────────
-// 2026년 행사를 1년 뒤로 옮겨 만든다. 날짜가 해마다 같은 시즌, 기념일은 그대로 옮기고,
-// 음력 명절은 실제 2027년 날짜로, 날짜가 바뀌는 플랫폼 행사는 확정된 것만 넣는다.
-// 새해가 되면 같은 방식으로 다음 해를 추가한다.
-
-/** 2027년에 다시 넣지 않는 행사: 2026년에만 있었던 선거, 아직 날짜가 정해지지 않은 자사 행사 */
-const SKIP_IN_2027 = new Set(['e-local-election-day', 'e-momq-grand-sale']);
-
-/** 2027년 날짜를 직접 정하는 행사 (YYYY-MM-DD) */
-const DATES_2027: Record<string, { start: string; end: string }> = {
-  'e-chuseok-2026':        { start: '2027-09-13', end: '2027-09-16' }, // 추석 연휴 9/14(화)~9/16(목), 하루 전부터
-  'e-chuseok-kitchen-clean': { start: '2027-08-29', end: '2027-09-12' }, // 추석 2주 전
-  'e-chuseok-senior-care':   { start: '2027-08-29', end: '2027-09-12' },
-  'e-blackfriday-2026':    { start: '2027-11-26', end: '2027-11-29' }, // 미국 추수감사절(11/25) 다음 날
-};
-
-function nextYear(date: string): string {
-  const [y, rest] = [Number(date.slice(0, 4)), date.slice(4)];
-  return `${y + 1}${rest}`;
-}
-
-const EVENTS_2027: MarketingEvent[] = EVENTS_2026
-  .filter(e => !SKIP_IN_2027.has(e.id))
-  .map(e => {
-    const dates = DATES_2027[e.id] ?? { start: nextYear(e.start), end: nextYear(e.end) };
-    const id = e.id.includes('2026') ? e.id.replace('2026', '2027') : `${e.id}-2027`;
-    return { ...e, id, ...dates };
-  });
-
-export const EVENTS: MarketingEvent[] = [...EVENTS_2026, ...EVENTS_2027];
+export const EVENTS: MarketingEvent[] = [...EVENTS_2026, ...EVENTS_2027, ...EVENTS_2027_ONLY];
 
 export const AUTO_TREND_FALLBACK_PRODUCT = {
   name: '하기스 기저귀 대용량',
