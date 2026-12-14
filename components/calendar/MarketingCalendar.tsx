@@ -405,9 +405,9 @@ const LABEL_W = 160;
 function TimelineView({ events, onOpen }: { events: MarketingEvent[]; onOpen: (e: MarketingEvent) => void }) {
   const scrollRef = React.useRef<HTMLDivElement>(null);
 
-  // 오늘부터 올해 12월 말까지
+  // 연말에도 다음 해 1~2월이 보이도록 이번 달부터 12개월
   const start = new Date(TODAY.getFullYear(), TODAY.getMonth(), 1);
-  const end = new Date(TODAY.getFullYear(), 11, 31);
+  const end = new Date(TODAY.getFullYear(), TODAY.getMonth() + 12, 0);
   const totalDays = Math.floor((end.getTime() - start.getTime()) / (1000 * 60 * 60 * 24)) + 1;
   const totalW = totalDays * PX_PER_DAY;
 
@@ -435,8 +435,8 @@ function TimelineView({ events, onOpen }: { events: MarketingEvent[]; onOpen: (e
   };
 
   // 월 이동
-  const scrollToMonth = (month: number) => {
-    const target = new Date(TODAY.getFullYear(), month, 1);
+  const scrollToMonth = (offset: number) => {
+    const target = new Date(TODAY.getFullYear(), TODAY.getMonth() + offset, 1);
     const day = Math.floor((target.getTime() - start.getTime()) / (1000 * 60 * 60 * 24));
     scrollRef.current?.scrollTo({ left: day * PX_PER_DAY, behavior: 'smooth' });
   };
@@ -449,10 +449,10 @@ function TimelineView({ events, onOpen }: { events: MarketingEvent[]; onOpen: (e
       <div style={{ display: 'flex', gap: 4, marginBottom: 8, flexWrap: 'wrap' as const, alignItems: 'center' }}>
         <button className="btn sm ghost" onClick={scrollToToday} style={{ fontWeight: 600, color: 'var(--accent)' }}>오늘</button>
         <div style={{ width: 1, height: 16, background: 'var(--border)', margin: '0 2px' }} />
-        {Array.from({ length: 12 }, (_, i) => i).map(m => (
-          <button key={m} className="btn sm ghost" onClick={() => scrollToMonth(m)}
-            style={{ color: m === TODAY.getMonth() ? 'var(--accent)' : 'var(--text-muted)', fontWeight: m === TODAY.getMonth() ? 600 : 400 }}>
-            {m + 1}월
+        {Array.from({ length: 12 }, (_, i) => i).map(offset => (
+          <button key={offset} className="btn sm ghost" onClick={() => scrollToMonth(offset)}
+            style={{ color: offset === 0 ? 'var(--accent)' : 'var(--text-muted)', fontWeight: offset === 0 ? 600 : 400 }}>
+            {new Date(TODAY.getFullYear(), TODAY.getMonth() + offset, 1).getMonth() + 1}월
           </button>
         ))}
       </div>
