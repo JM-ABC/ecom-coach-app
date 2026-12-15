@@ -5,7 +5,7 @@ import Icon from '@/components/Icon';
 import { BRAND } from '@/brand/config';
 import {
   PLATFORM_META, PLATFORMS, CATEGORIES, EVENTS, getPlatformInsight,
-  catColor, typeLabel, typeChip, fmtDate, fmtDateFull, daysUntil, isActive,
+  catColor, typeLabel, typeChip, fmtDate, fmtDateFull, daysUntil, isActive, planningDaysLeft, PLANNING_LEAD_DAYS,
 } from '@/lib/data';
 import type { MarketingEvent } from '@/lib/types';
 
@@ -331,6 +331,11 @@ export const EventHero = React.memo(function EventHero({ event, onOpen, onOpenPr
   const [hover, setHover] = useState(false);
   const dU = daysUntil(event.start);
   const active = isActive(event);
+  const planLeft = planningDaysLeft(event);
+  const planText = planLeft > 0 ? `D-${planLeft}` : planLeft === 0 ? '오늘' : `${-planLeft}일 지남`;
+  const heroLabel = active ? '지금 진행 중'
+    : planLeft >= 0 ? `지금 기획할 기회 · 기획 마감 ${planText}`
+    : `서둘러 기획할 기회 · 기획 마감 ${planText}`;
 
   const heroCard: CSSProperties = {
     background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 12,
@@ -352,7 +357,7 @@ export const EventHero = React.memo(function EventHero({ event, onOpen, onOpenPr
           color: 'var(--accent-text)', textTransform: 'uppercase', marginBottom: 8,
         }}>
           <Icon name="sparkles" size={11} stroke={1.5} />
-          {active ? '지금 진행 중' : '가장 임박한 기회'}
+          {heroLabel}
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' as const, marginBottom: 6 }}>
           <span className="event-hero-title" style={{ fontSize: 20, fontWeight: 700, letterSpacing: '-0.02em', color: 'var(--text)' }}>
@@ -406,6 +411,7 @@ export const EventHero = React.memo(function EventHero({ event, onOpen, onOpenPr
           {[
             { label: '예상 GMV 증가', value: event.gmv, color: 'var(--success)', note: '추정치' },
             { label: '검색량 변화', value: event.search, color: 'var(--text)', note: '추정치' },
+            { label: '기획 마감', value: active ? null : planText, color: planLeft < 0 ? 'var(--danger)' : 'var(--accent-text)', note: `행사 ${PLANNING_LEAD_DAYS / 7}주 전 기준` },
             { label: 'D-Day', value: active ? '진행중' : dU >= 0 ? `D-${dU}` : `D+${Math.abs(dU)}`, color: 'var(--accent-text)', note: '' },
           ].filter(m => m.value != null).map(m => (
             <div key={m.label} style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>

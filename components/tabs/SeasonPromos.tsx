@@ -3,7 +3,7 @@
 import React, { useState, useMemo } from 'react';
 import { useCalendarSelections } from '@/hooks/useCalendarSelections';
 import { useCustomEvents } from '@/hooks/useCustomEvents';
-import { EVENTS, CATEGORIES, EVENT_TYPES, AUTO_DISPLAY_TYPES, catColor, typeLabel, fmtDate, daysUntil, isActive } from '@/lib/data';
+import { EVENTS, CATEGORIES, EVENT_TYPES, AUTO_DISPLAY_TYPES, catColor, typeLabel, fmtDate, daysUntil, isActive, planningDaysLeft, PLANNING_HORIZON_DAYS } from '@/lib/data';
 import type { MarketingEvent, EventType } from '@/lib/types';
 import DetailPanel from '@/components/DetailPanel';
 import PromoPlanPanel from '@/components/PromoPlanPanel';
@@ -358,20 +358,26 @@ export default function SeasonPromos() {
     ...CATEGORIES.filter(c => c.id !== 'all'),
   ], []);
 
-  // 이번 주 주요 기획전: 활성 중이거나 14일 이내 시작, trendScore 높은 순
-  const spotlight = useMemo(() => {
-    return EVENTS
-      .filter(e => {
-        const d = daysUntil(e.start);
-        return isActive(e) || (d >= 0 && d <= 14);
-      })
-      .sort((a, b) => (b.trendScore ?? 0) - (a.trendScore ?? 0))
-      .slice(0, 4);
-  }, []);
+  // 기획 마감이 1주 넘게 지난 행사는 새로 기획하기 늦어서 운영 확인용 줄로 내린다
+  const isPlannable = (e: MarketingEvent) =>
+    !isActive(e) && planningDaysLeft(e) >= -7 && daysUntil(e.start) <= PLANNING_HORIZON_DAYS;
+
+  const spotlight = useMemo(() =>
+    EVENTS
+      .filter(isPlannable)
+      .sort((a, b) => a.start.localeCompare(b.start))
+      .slice(0, 4),
+  []);
+
+  const runningNow = useMemo(() =>
+    EVENTS
+      .filter(e => isActive(e) || (daysUntil(e.start) >= 0 && !isPlannable(e) && daysUntil(e.start) <= PLANNING_HORIZON_DAYS))
+      .sort((a, b) => a.start.localeCompare(b.start)),
+  []);
 
   const filtered = useMemo(() => {
     return [...EVENTS]
-      .filter(ev => daysUntil(ev.end) >= 0 && daysUntil(ev.start) <= 62)
+      .filter(ev => daysUntil(ev.end) >= 0 && daysUntil(ev.start) <= PLANNING_HORIZON_DAYS)
       .filter(ev => catFilter === 'all' || ev.categories.includes(catFilter))
       .sort((a, b) => a.start.localeCompare(b.start));
   }, [catFilter]);
@@ -405,11 +411,37 @@ export default function SeasonPromos() {
         </div>
       </div>
 
-      {/* ── 이번 주 주요 기획전 ── */}
+      {runningNow.length > 0 && (
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' as const, marginBottom: 20 }}>
+          <span style={{ fontSize: 'var(--fs-xs)', fontWeight: 600, color: 'var(--text-subtle)', letterSpacing: '0.06em', marginRight: 2 }}>
+            진행 중·임박 (운영 확인)
+          </span>
+          {runningNow.map(e => (
+            <button
+              key={e.id}
+              onClick={() => setSelectedEvent(e)}
+              style={{
+                display: 'inline-flex', alignItems: 'center', gap: 5,
+                padding: '3px 9px', borderRadius: 999, fontSize: 'var(--fs-sm)',
+                background: 'var(--bg-subtle)', border: '1px solid var(--border)',
+                color: 'var(--text-muted)', cursor: 'pointer',
+              }}
+            >
+              <span style={{ width: 6, height: 6, borderRadius: '50%', background: catColor(e.type), flexShrink: 0 }} />
+              {e.title}
+              <span style={{ color: 'var(--text-subtle)' }}>{isActive(e) ? '진행중' : `D-${daysUntil(e.start)}`}</span>
+            </button>
+          ))}
+        </div>
+      )}
+
       {spotlight.length > 0 && (
         <section style={{ marginBottom: 32 }}>
-          <div style={{ fontSize: 'var(--fs-xs)', fontWeight: 600, color: 'var(--text-subtle)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: 12 }}>
-            지금 주목할 기획전
+          <div style={{ fontSize: 'var(--fs-xs)', fontWeight: 600, color: 'var(--text-subtle)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: 4 }}>
+            지금 기획을 시작할 행사
+          </div>
+          <div style={{ fontSize: 'var(--fs-sm)', color: 'var(--text-muted)', marginBottom: 12 }}>
+            행사 4주 전을 기획 마감으로 보고, 마감이 가까운 순서로 보여줍니다.
           </div>
 
           {/* 히어로 카드 */}

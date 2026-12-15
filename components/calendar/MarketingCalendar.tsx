@@ -7,7 +7,7 @@ import DetailPanel from '@/components/DetailPanel';
 import PromoPlanPanel from '@/components/PromoPlanPanel';
 import {
   EVENTS, CATEGORIES, CATEGORY_GROUPS, EVENT_TYPES, AUTO_DISPLAY_TYPES,
-  TODAY, catColor, typeLabel, fmtDate, daysUntil, isActive,
+  TODAY, catColor, typeLabel, fmtDate, daysUntil, isActive, PLANNING_HORIZON_DAYS,
 } from '@/lib/data';
 import { useCalendarSelections } from '@/hooks/useCalendarSelections';
 import type { MarketingEvent, ViewMode } from '@/lib/types';
@@ -621,7 +621,7 @@ export default function MarketingCalendar() {
 
   const upcoming = useMemo(() =>
     planningEvents
-      .filter(e => { const d = daysUntil(e.start); return d > 0 && d <= 62; })
+      .filter(e => { const d = daysUntil(e.start); return d > 0 && d <= PLANNING_HORIZON_DAYS; })
       .sort((a, b) => new Date(a.start).getTime() - new Date(b.start).getTime()),
     [planningEvents]);
 

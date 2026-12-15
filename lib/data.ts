@@ -104,6 +104,13 @@ export function isActive(ev: MarketingEvent): boolean {
   return start <= TODAY && end >= TODAY;
 }
 
+export const PLANNING_LEAD_DAYS = 28;
+export const PLANNING_HORIZON_DAYS = 90;
+
+export function planningDaysLeft(ev: MarketingEvent): number {
+  return daysUntil(ev.start) - PLANNING_LEAD_DAYS;
+}
+
 export function isUpcoming(ev: MarketingEvent, days = 30): boolean {
   const diff = daysUntil(ev.start);
   return diff > 0 && diff <= days;
