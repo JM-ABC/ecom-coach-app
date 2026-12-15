@@ -111,6 +111,11 @@ export function planningDaysLeft(ev: MarketingEvent): number {
   return daysUntil(ev.start) - PLANNING_LEAD_DAYS;
 }
 
+// 기획 마감이 1주 넘게 지난 행사는 새로 기획하기 늦은 것으로 본다
+export function isPlannable(ev: MarketingEvent): boolean {
+  return !isActive(ev) && planningDaysLeft(ev) >= -7 && daysUntil(ev.start) <= PLANNING_HORIZON_DAYS;
+}
+
 export function isUpcoming(ev: MarketingEvent, days = 30): boolean {
   const diff = daysUntil(ev.start);
   return diff > 0 && diff <= days;

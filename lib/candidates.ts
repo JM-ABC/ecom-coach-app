@@ -1,8 +1,15 @@
-import { EVENTS, LIFECYCLE_RECOS } from './data';
+import { EVENTS, LIFECYCLE_RECOS, isPlannable } from './data';
 import type { MarketingEvent, Product, ProductCandidate } from './types';
 import { BRAND } from '../brand/config';
 
 const URGENCY_ORDER: Record<string, number> = { high: 0, mid: 1, low: 2 };
+
+export function findPlanningEventFor(category: string, events: MarketingEvent[] = EVENTS): ProductCandidate['linkedEvent'] {
+  const ev = events
+    .filter(e => isPlannable(e) && e.categories.includes(category))
+    .sort((a, b) => a.start.localeCompare(b.start))[0];
+  return ev ? { id: ev.id, title: ev.title, start: ev.start } : undefined;
+}
 
 export function getCandidateProductsByCategory(ourKey: string, limit = 4): Product[] {
   const pool: Product[] = [

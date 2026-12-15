@@ -3,6 +3,7 @@
 import React from 'react';
 import Icon from '@/components/Icon';
 import type { ProductCandidate } from '@/lib/types';
+import { fmtDate } from '@/lib/data';
 
 const URGENCY: Record<string, { label: string; bg: string; color: string }> = {
   high: { label: '높음', bg: 'oklch(0.94 0.06 145)', color: 'var(--success)' },
@@ -14,9 +15,10 @@ interface Props {
   candidates: ProductCandidate[];
   onAdd: (c: ProductCandidate) => void;
   isInCart: (id: string) => boolean;
+  onOpenLinkedEvent?: (eventId: string) => void;
 }
 
-export default function CandidateSection({ candidates, onAdd, isInCart }: Props) {
+export default function CandidateSection({ candidates, onAdd, isInCart, onOpenLinkedEvent }: Props) {
   if (candidates.length === 0) return null;
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
@@ -33,6 +35,21 @@ export default function CandidateSection({ candidates, onAdd, isInCart }: Props)
               </div>
               <div style={{ fontSize: 'var(--fs-xs)', color: 'var(--accent-text)', marginBottom: 3 }}>{c.signalLabel}</div>
               <div style={{ fontSize: 'var(--fs-sm)', color: 'var(--text-muted)', lineHeight: 1.5 }}>{c.reason}</div>
+              {c.linkedEvent && (
+                <button
+                  onClick={() => onOpenLinkedEvent?.(c.linkedEvent!.id)}
+                  disabled={!onOpenLinkedEvent}
+                  style={{
+                    marginTop: 6, padding: '3px 9px', borderRadius: 999,
+                    fontSize: 'var(--fs-xs)', color: 'var(--text-muted)',
+                    background: 'var(--bg-subtle)', border: '1px solid var(--border)',
+                    cursor: onOpenLinkedEvent ? 'pointer' : 'default',
+                    display: 'inline-flex', alignItems: 'center', gap: 4,
+                  }}
+                >
+                  활용할 행사 · {c.linkedEvent.title} ({fmtDate(c.linkedEvent.start)})
+                </button>
+              )}
               {c.sourceLink && (
                 <a href={c.sourceLink} target="_blank" rel="noopener noreferrer" style={{ fontSize: 'var(--fs-xs)', color: 'var(--accent-text)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 4, marginTop: 4 }}>
                   <Icon name="share" size={10} />기사 출처
@@ -40,7 +57,7 @@ export default function CandidateSection({ candidates, onAdd, isInCart }: Props)
               )}
             </div>
             <button className={`btn sm ${inCart ? '' : 'primary'}`} disabled={inCart} onClick={() => onAdd(c)} style={{ flexShrink: 0 }}>
-              {inCart ? <><Icon name="check" size={12} />담김</> : <><Icon name="plus" size={12} />담기</>}
+              {inCart ? <><Icon name="check" size={12} />담김</> : <><Icon name="plus" size={12} />후보 담기</>}
             </button>
           </div>
         );

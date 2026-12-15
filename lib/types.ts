@@ -110,4 +110,5 @@ export interface ProductCandidate {
   signalLabel: string;
   sourceLink?: string;
   estimated?: boolean;
+  linkedEvent?: { id: string; title: string; start: string };
 }

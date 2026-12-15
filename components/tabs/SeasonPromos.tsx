@@ -3,14 +3,14 @@
 import React, { useState, useMemo } from 'react';
 import { useCalendarSelections } from '@/hooks/useCalendarSelections';
 import { useCustomEvents } from '@/hooks/useCustomEvents';
-import { EVENTS, CATEGORIES, EVENT_TYPES, AUTO_DISPLAY_TYPES, catColor, typeLabel, fmtDate, daysUntil, isActive, planningDaysLeft, PLANNING_HORIZON_DAYS } from '@/lib/data';
+import { EVENTS, CATEGORIES, EVENT_TYPES, AUTO_DISPLAY_TYPES, catColor, typeLabel, fmtDate, daysUntil, isActive, isPlannable, PLANNING_HORIZON_DAYS } from '@/lib/data';
 import type { MarketingEvent, EventType } from '@/lib/types';
 import DetailPanel from '@/components/DetailPanel';
 import PromoPlanPanel from '@/components/PromoPlanPanel';
 import { EventHero, EventCard as FocusEventCard } from '@/components/calendar/CalendarParts';
 import { useTrendData } from '@/hooks/useTrendData';
 import { useCandidateCart } from '@/hooks/useCandidateCart';
-import { getCandidateProductsByCategory } from '@/lib/candidates';
+import { getCandidateProductsByCategory, findPlanningEventFor } from '@/lib/candidates';
 import CandidateSection from '@/components/candidates/CandidateSection';
 import CandidateCartBar from '@/components/candidates/CandidateCartBar';
 import type { ProductCandidate } from '@/lib/types';
@@ -136,7 +136,7 @@ function SeasonEventCard({ event, onOpen }: { event: MarketingEvent; onOpen: (e:
               transition: 'background 0.15s',
             }}
           >
-            {selected ? '추가됨 ✓' : '캘린더에 추가'}
+            {selected ? '표시 중 ✓' : '내 캘린더에 표시'}
           </button>
         )}
       </div>
@@ -358,10 +358,6 @@ export default function SeasonPromos() {
     ...CATEGORIES.filter(c => c.id !== 'all'),
   ], []);
 
-  // 기획 마감이 1주 넘게 지난 행사는 새로 기획하기 늦어서 운영 확인용 줄로 내린다
-  const isPlannable = (e: MarketingEvent) =>
-    !isActive(e) && planningDaysLeft(e) >= -7 && daysUntil(e.start) <= PLANNING_HORIZON_DAYS;
-
   const spotlight = useMemo(() =>
     EVENTS
       .filter(isPlannable)
@@ -387,17 +383,26 @@ export default function SeasonPromos() {
   const { add: addCustomEvent } = useCustomEvents();
   const trendCandidates: ProductCandidate[] = useMemo(() =>
     trends.filter(t => t.changeVsPrevWeek >= 8).flatMap(t =>
-      getCandidateProductsByCategory(t.ourKey, 3).map((p, i) => ({
-        id: `trend-${t.ourKey}-${i}`,
-        name: p.name,
-        reason: p.reason,
-        urgency: p.urgency,
-        category: p.category,
-        ...(p.priceRange ? { priceRange: p.priceRange } : {}),
-        source: 'trend' as const,
-        signalLabel: `${t.title} +${t.changeVsPrevWeek}% 급등`,
-      }))
+      getCandidateProductsByCategory(t.ourKey, 3).map((p, i) => {
+        const linkedEvent = findPlanningEventFor(p.category);
+        return {
+          id: `trend-${t.ourKey}-${i}`,
+          name: p.name,
+          reason: p.reason,
+          urgency: p.urgency,
+          category: p.category,
+          ...(p.priceRange ? { priceRange: p.priceRange } : {}),
+          ...(linkedEvent ? { linkedEvent } : {}),
+          source: 'trend' as const,
+          signalLabel: `${t.title} +${t.changeVsPrevWeek}% 급등`,
+        };
+      })
     ), [trends]);
+
+  const openEventById = (id: string) => {
+    const ev = EVENTS.find(e => e.id === id);
+    if (ev) setSelectedEvent(ev);
+  };
 
   return (
     <div className="tab-page">
@@ -487,15 +492,19 @@ export default function SeasonPromos() {
             </span>
           </div>
           <div style={{ fontSize: 'var(--fs-sm)', color: 'var(--text-muted)', marginBottom: 12 }}>
-            네이버 검색 급등 카테고리의 추천 품목입니다. 담아서 캘린더·AI 기획서로 보내세요.
+            이번 주 네이버 검색이 급등한 카테고리의 추천 상품입니다. 기획 마감이 가장 가까운 관련 행사를 함께 보여줍니다. 담은 상품은 한 묶음으로 캘린더나 AI 기획서에 보낼 수 있습니다.
           </div>
-          <CandidateSection candidates={trendCandidates} onAdd={cart.add} isInCart={cart.has} />
+          <CandidateSection candidates={trendCandidates} onAdd={cart.add} isInCart={cart.has} onOpenLinkedEvent={openEventById} />
         </section>
       )}
 
-      {/* ── Section 1: EVENTS 브라우징 ── */}
       <section>
-        {/* 필터 바 */}
+        <div style={{ fontSize: 'var(--fs-xs)', fontWeight: 600, color: 'var(--text-subtle)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: 4 }}>
+          다가오는 행사 전체
+        </div>
+        <div style={{ fontSize: 'var(--fs-sm)', color: 'var(--text-muted)', marginBottom: 12 }}>
+          앞으로 3개월 안의 행사를 날짜순으로 보여줍니다. 눌러서 액션플랜을 보거나, 원하는 행사를 내 캘린더에 표시할 수 있습니다.
+        </div>
         <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' as const, marginBottom: 16 }}>
           <select
             value={catFilter}
